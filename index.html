@@ -281,7 +281,8 @@ function regel(x,uit,na=()=>{}){
   else knoppen(rij,x.n,x.s,uit,w=>{x.kies(w);na()});
   if(x.wis){const weg=el('button','','🗑');weg.disabled=!klaar;weg.setAttribute('aria-label',x.n+' verwijderen');
     weg.onclick=()=>{if(weg.textContent!=='Wis?'){weg.textContent='Wis?';return}x.wis();na()};rij.append(weg)}
-  if(x.c==='d'){const a=el('a','','Open de dagtekst ›');a.href='https://wol.jw.org/nl/wol/dt/r18/lp-o/'+x.k.split('-').map(Number).join('/');a.target='_blank';a.rel='noopener';s.append(a)}
+  if(x.c==='d'){const a=el('a','','Open de dagtekst ›');a.href='https://www.jw.org/finder?srcid=jwlshare&wtlocale=O&prefer=lang&alias=daily-text&date='+x.k.replace(/-/g,'');a.target='_blank';a.rel='noopener';s.append(a)}
+  if(x.c==='b'){const a=el('a','','Open de Bijbel ›');a.href='https://www.jw.org/finder?srcid=jwlshare&wtlocale=O&prefer=lang&pub=nwtsty';a.target='_blank';a.rel='noopener';s.append(a)}
   if(x.c==='j'){const a=el('a','',x.s===1?'Bekijk je journal ›':'Schrijf in je journal ›');a.href='#';a.onclick=e=>{e.preventDefault();dag=datumVan(x.k);naar('journal');setTimeout(()=>$('journal').focus(),50)};s.append(a)}
   return rij;
 }
