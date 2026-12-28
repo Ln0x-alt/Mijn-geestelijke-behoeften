@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a2a6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mijn dag">
+<title>Mijn dag met Jehovah</title>
+<meta name="claude:search" content="Een agenda-app voor dagtekst, gebed, Bijbellezen en journalling met groene vinken en rode kruisen. Tabbladen voor overzicht, planner, journal en Bijbelteksten, in paarse tinten, licht of donker, Nederlands of Engels.">
+<style>
+:root{--bg:#fff;--vlak:#f0f4f9;--ink:#1f1f1f;--soft:#5f6368;--line:#dde3ea;--blauw:#1a73e8;--op:#fff;--ok:#188038;--no:#c5221f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131314;--vlak:#1e1f20;--ink:#e3e3e3;--soft:#a8abaf;--line:#37393b;--blauw:#8ab4f8;--op:#062e6f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131314;--vlak:#1e1f20;--ink:#e3e3e3;--soft:#a8abaf;--line:#37393b;--blauw:#8ab4f8;--op:#062e6f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Roboto,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line);z-index:5}
+h1{font-size:1.3rem;font-weight:400;margin:0}h2{font-size:1.05rem;font-weight:500;margin:22px 0 8px}
+main{max-width:520px;margin:auto;padding:8px 14px 150px}
+button,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:4px 10px}
+button{cursor:pointer}button:disabled{opacity:.4;cursor:default}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--vlak);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:none;border-radius:20px;font-size:.85rem}
+nav button[aria-current="page"]{background:var(--blauw);color:var(--op)}
+.kaart,details{background:var(--vlak);border-radius:14px;padding:10px 12px;margin:8px 0}
+summary{cursor:pointer;font-weight:500}
+blockquote{margin:10px 0;padding-left:12px;border-left:3px solid var(--blauw)}
+cite{display:block;font-style:normal;font-size:.8rem;color:var(--soft)}
+.dag{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
+.links{width:42px;text-align:center;font-size:.75rem;color:var(--soft)}
+.links b{display:block;width:36px;height:36px;line-height:36px;margin:auto;border-radius:50%;font-size:1.2rem;font-weight:400;color:var(--ink)}
+.nu .links b{background:var(--blauw);color:var(--op)}
+.items{flex:1;min-width:0}
+.blok{display:flex;align-items:center;gap:6px;border-radius:10px;padding:6px 8px;margin-bottom:5px;color:#fff;background:var(--k)}
+.blok span{flex:1;min-width:0;overflow-wrap:anywhere}.blok small{display:block;opacity:.9}
+.blok button{width:40px;padding:0;background:#fff;color:#333;border:0}
+.blok .ok[aria-pressed="true"]{background:var(--ok);color:#fff;outline:2px solid #fff}
+.blok .no[aria-pressed="true"]{background:var(--no);color:#fff;outline:2px solid #fff}
+.kal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.kal button{padding:0;border-radius:50%;min-height:38px}
+.kal .goed{background:var(--ok);color:#fff}.kal .mis{background:var(--no);color:#fff}.kal .deels{border:2px solid var(--ok)}
+#plus{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:16px;background:var(--blauw);color:var(--op);border:0;font-size:1.8rem;box-shadow:0 3px 8px #0005}
+dialog{background:var(--vlak);color:var(--ink);border:0;border-radius:18px;width:min(92vw,360px)}
+dialog input{display:block;width:100%;margin:8px 0}
+textarea{width:100%;min-height:140px;font:inherit;color:inherit;background:var(--vlak);border:1px solid var(--line);border-radius:12px;padding:10px}
+.rij{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
+.klein{font-size:.85rem;color:var(--soft)}
+.blok{flex-wrap:wrap}.blok span{cursor:pointer}.blok a{display:block;color:#fff;font-size:.85rem}.vers{flex-basis:100%;background:var(--bg);color:var(--ink);border-radius:8px;padding:2px 10px}
+#lees p{white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+#week{margin:0 -10px}table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.7rem}
+th{position:sticky;top:calc(57px + env(safe-area-inset-top,0px));background:var(--bg);font-weight:400;padding:4px 0;z-index:2}th:first-child{width:40px}th b{display:block;font-size:1rem}th.nu{color:var(--blauw)}
+td{border:1px solid var(--line);height:32px;padding:1px;vertical-align:top}td:first-child{border:0;color:var(--soft);text-align:right;padding-right:3px}
+td button{display:block;width:100%;min-height:30px;padding:2px 1px;margin-bottom:1px;border:0;border-radius:5px;background:var(--k);color:#fff;font-size:.65rem;overflow:hidden;white-space:nowrap}
+td button.goed{background:var(--ok)}td button.mis{background:var(--no)}
+td button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}td.doel{background:var(--vlak);outline:2px solid var(--blauw)}
+td button small{display:block;opacity:.9}
+#hint{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--blauw);color:var(--op);border-radius:20px;padding:8px 18px;font-size:1.3rem;white-space:nowrap;z-index:20;pointer-events:none}
+
+:root{--kop:#4a2a6b;--vlak:#f3f0f8;--blauw:#5b3c88;--op:#fff;--line:#e1dbea}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--kop:#2a1a42;--bg:#121014;--vlak:#1e1a24;--blauw:#bda2e6;--op:#24123f;--line:#373041}}
+:root[data-theme="dark"]{--kop:#2a1a42;--bg:#121014;--vlak:#1e1a24;--blauw:#bda2e6;--op:#24123f;--line:#373041}
+header,body::before{background:var(--kop)}header{color:#fff;border:0;min-height:57px;padding-right:8px}h1{font-size:1.15rem;font-weight:500}
+header button{background:none;border:0;color:#fff;font-weight:600}.knop{display:flex}
+h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--blauw)}
+nav{background:var(--bg);border-top:1px solid var(--line)}nav button[aria-current="page"]{background:none;color:var(--blauw);font-weight:700}
+nav button::before{display:block;font-size:1.3rem;line-height:1.2}[data-t=home]::before{content:"⌂"}[data-t=agenda]::before{content:"▦"}[data-t=journal]::before{content:"✎"}[data-t=teksten]::before{content:"☰"}[data-t=zegeningen]::before{content:"♡"}
+.kaart,details{border-radius:4px;border-left:3px solid var(--blauw)}.blok{border-radius:4px}button,input{border-radius:6px}#plus{border-radius:50%}
+.themas{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;position:sticky;top:calc(57px + env(safe-area-inset-top,0px));background:var(--bg);z-index:3;margin:0 -14px 8px;padding:0 14px;border-bottom:1px solid var(--line)}
+.themas::-webkit-scrollbar{display:none}
+#stalen{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+#stalen button{border:0;background:none;padding:0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem}
+#stalen i{display:block;width:44px;height:44px;border-radius:50%;outline:3px solid transparent;outline-offset:2px}
+#stalen button[aria-pressed="true"] i{outline-color:var(--ink)}
+#kleurknop{font-size:1.25rem}
+.themas button{flex:none;border:0;border-radius:0;background:none;min-height:46px;padding:0;font-size:.82rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);border-bottom:3px solid transparent}
+.themas button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--blauw)}
+.thema h2{font-size:1.6rem;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink);margin:16px 0 4px}
+.zin{color:var(--soft);margin:0 0 14px}
+.thema h3{font-size:1rem;margin:22px 0 6px;color:var(--ink)}
+.thema blockquote{background:var(--vlak);border-radius:4px;padding:10px 14px;margin:8px 0}
+#themalijst button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:14px 0}
+#themalijst b{display:block;color:var(--blauw);font-size:1.05rem}#themalijst small,#themalijst span{display:block;color:var(--soft);font-size:.85rem}
+main{min-height:100vh;min-height:100lvh}
+</style>
+</head>
+<body>
+<header><h1 id="kop">Mijn dag</h1><div class="knop"><button id="vandaag">Vandaag</button><button id="licht"></button><button id="kleurknop" aria-label="Kleurthema">⚙</button></div></header>
+<main>
+<p class="klein" id="opslag">Laden…</p>
+<section id="v-home">
+<p id="bericht" aria-live="polite"></p>
+<div id="nuhier"></div>
+<blockquote>Vertrouw op Jehovah met heel je hart en vertrouw niet op je eigen verstand. Houd hem voor ogen in al je wegen en hij zal je paden rechtmaken.<cite>Spreuken 3:5, 6</cite></blockquote>
+<h2>Deze week</h2><div class="kaart" id="terugw"></div>
+<div class="rij"><button id="mv" aria-label="Vorige maand">‹</button><h2 id="maand"></h2><button id="mn" aria-label="Volgende maand">›</button></div><div class="kal" id="kal"></div>
+<div id="tijden" hidden></div>
+<p><label><input type="checkbox" id="metj" style="min-height:0"> Journalling telt mee</label></p>
+</section>
+<section id="v-agenda" hidden><button id="wissel"></button><div class="rij"><button id="wv" aria-label="Vorige week">‹</button><b id="weeknaam"></b><button id="wn" aria-label="Volgende week">›</button></div><div id="week"></div></section>
+<section id="v-journal" hidden>
+<div class="rij"><button id="vorige" aria-label="Vorige dag">‹</button><b id="datum"></b><button id="volgende" aria-label="Volgende dag">›</button></div>
+<details><summary>Waarom journallen?</summary><p>Als je elke dag opschrijft wat Jehovah voor je deed, ga je vanzelf zoeken naar zijn zegeningen, ook naar de kleine. Het maakt je oplettender: je merkt sneller hoe hij je helpt en dat hij je gebeden echt verhoort. En als je het dan later weer terugleest, zie je hoe hij je steeds heeft geleid. Zo groeit je vriendschap met hem.</p><cite>Psalm 103:2 · Maleachi 3:16</cite></details>
+<p><b>Welke zegening heeft Jehovah mij vandaag gegeven?</b> (Psalm 23:1-6)</p>
+<details><summary>Extra vraag (als je wilt)</summary><p id="vraag"></p></details>
+<textarea id="journal" aria-label="Journal" placeholder="Eén zin is genoeg." disabled></textarea>
+</section>
+<section id="v-teksten" hidden>
+<div class="themas" id="themas" role="tablist"></div><div id="themalijst"></div>
+<div class="thema" data-naam="Waarom"><h2>Waar ik het voor doe</h2><p class="zin">Voor wie je het doet: teksten die je motivatie scherp houden.</p>
+<blockquote>Wat je ook doet, doe je werk met hart en ziel alsof het voor Jehovah is en niet voor mensen.<cite>Kolossenzen 3:23</cite></blockquote>
+<blockquote>Wees wijs, mijn zoon, en verheug mijn hart, dan heb ik een weerwoord voor hem die mij belastert.<cite>Spreuken 27:11</cite></blockquote>
+</div>
+<div class="thema" data-naam="Volhouden"><h2>Als volhouden moeilijk is</h2><p class="zin">Voor de dagen dat het niet lukt. Jehovah ziet je moeite.</p><blockquote>Versterk dus de slappe handen en de wankele knieën.<cite>Hebreeën 12:12</cite></blockquote><blockquote>Laten we er dus nooit mee ophouden het goede te doen, want te zijner tijd zullen we oogsten als we het niet opgeven.<cite>Galaten 6:9</cite></blockquote>
+</div>
+<div class="thema" data-naam="Bijbellezen"><h2>Gods Woord lezen</h2><p class="zin">Waarom elke dag lezen in Gods Woord je zo veel oplevert.</p>
+<details><summary>Een dagelijkse gewoonte opbouwen</summary><blockquote>Die hadden een betere instelling dan die in Thessalonika, want ze aanvaardden het woord heel bereidwillig en ze bestudeerden dagelijks de Schrift om te zien of het echt zo was.<cite>Handelingen 17:11</cite></blockquote><blockquote>Dit wetboek moet op je lippen blijven en je moet er dag en nacht met gedempte stem in lezen, zodat je je strikt zult houden aan alles wat erin staat. Want dan zul je succes hebben en dan zul je je verstandig gedragen.<cite>Jozua 1:8</cite></blockquote><blockquote>Zodra hij op de troon van zijn koninkrijk heeft plaatsgenomen, moet hij voor zichzelf in een boek een afschrift maken van deze wet, aan de hand van het exemplaar dat door de Levitische priesters wordt bewaard. Hij moet het bij zich houden en hij moet er alle dagen van zijn leven in lezen. Zo leert hij ontzag te hebben voor Jehovah, zijn God, en zich aan alle woorden van deze wet en deze voorschriften te houden door ze na te leven.<cite>Deuteronomium 17:18, 19</cite></blockquote><blockquote>De mens moet niet alleen van brood leven, maar van elk woord dat uit Jehovah’s mond komt.<cite>Mattheüs 4:4</cite></blockquote></details>
+<details><summary>Wat het je oplevert</summary><blockquote>Hij vindt vreugde in de wet van Jehovah en leest zijn wet met gedempte stem, dag en nacht. Hij zal zijn als een boom geplant aan waterstromen, een boom die op de juiste tijd vrucht draagt, waarvan de bladeren niet verdorren. Hij zal slagen in alles wat hij doet.<cite>Psalm 1:2, 3</cite></blockquote><blockquote>De wet van Jehovah is volmaakt en herstelt kracht. De richtlijn van Jehovah is betrouwbaar en maakt de onervarene wijs.<cite>Psalm 19:7</cite></blockquote><blockquote>Dit zegt Jehovah, je Terugkoper, de Heilige van Israël: Ik, Jehovah, ben je God, degene die je leert wat goed voor je is, degene die je leidt op de weg die je moet gaan. Luisterde je maar naar mijn geboden! Dan zou je vrede worden als een rivier en je rechtvaardigheid als de golven van de zee.<cite>Jesaja 48:17, 18</cite></blockquote></details>
+<details><summary>Richting uit Gods Woord</summary><blockquote>Uw woord is een lamp voor mijn voet en een licht op mijn pad.<cite>Psalm 119:105</cite></blockquote><blockquote>De hele Schrift is door God geïnspireerd en nuttig om te onderwijzen, terecht te wijzen, dingen recht te zetten en te corrigeren in rechtvaardigheid, zodat een man van God volledig bekwaam is, helemaal toegerust voor elk goed werk.<cite>2 Timotheüs 3:16, 17</cite></blockquote><blockquote>Want het woord van God is levend en er gaat kracht van uit. Het is scherper dan een tweesnijdend zwaard en dringt diep door: het scheidt ziel en geest, en gewrichten van het merg. Het kan gedachten en bedoelingen van het hart onderscheiden.<cite>Hebreeën 4:12</cite></blockquote></details>
+<details><summary>Hoop en plezier in het lezen</summary><blockquote>Alles wat vroeger is geschreven, is geschreven om ons iets te leren, zodat we door onze volharding en door de troost uit de Schrift hoop krijgen.<cite>Romeinen 15:4</cite></blockquote><blockquote>Ontwikkel als pasgeboren baby’s een verlangen naar de zuivere melk van het woord. Dan zullen jullie door middel daarvan groeien en redding bereiken.<cite>1 Petrus 2:2</cite></blockquote><blockquote>Hoe lief heb ik uw wet! De hele dag overdenk ik die.<cite>Psalm 119:97</cite></blockquote></details>
+</div>
+<div class="thema" data-naam="Gebed"><h2>Persoonlijk gebed</h2><p class="zin">Jehovah luistert altijd, wat je ook op je hart hebt.</p>
+<blockquote>Leg je last neer bij Jehovah en hij zal je steunen. Nooit zal hij toelaten dat de rechtvaardige ten val komt.<cite>Psalm 55:22</cite></blockquote><blockquote>Jehovah is dicht bij iedereen die hem aanroept, iedereen die hem aanroept in oprechtheid.<cite>Psalm 145:18</cite></blockquote><blockquote>Maak je nergens zorgen over, maar maak bij alles je verzoeken aan God bekend door te bidden, te smeken en te danken. Dan zal de vrede van God, die alle begrip te boven gaat, je hart en je verstand beschermen door Christus Jezus.<cite>Filippenzen 4:6, 7</cite></blockquote>
+</div>
+<div class="thema" data-naam="Nadenken"><h2>Nadenken en journalling</h2><p class="zin">Stilstaan bij wat je leest en bij wat Jehovah voor je doet.</p>
+<blockquote>Denk diep na over deze dingen, ga er helemaal in op, zodat iedereen je vooruitgang kan zien.<cite>1 Timotheüs 4:15</cite></blockquote>
+<details><summary>Nadenken over Jehovah en zijn Woord</summary><blockquote>Ik zal mediteren over alles wat u doet en nadenken over uw daden.<cite>Psalm 77:12</cite></blockquote><blockquote>Laten mijn gedachten aangenaam voor hem zijn. Ik zal vreugde vinden in Jehovah.<cite>Psalm 104:34</cite></blockquote><blockquote>Maar Maria bewaarde al die woorden in haar hart en dacht na over de betekenis ervan.<cite>Lukas 2:19</cite></blockquote></details>
+<details><summary>Terugkijken en jezelf onderzoeken</summary><blockquote>Doorgrond mij, God, en ken mijn hart. Onderzoek mij en ken mijn angstige gedachten. Zie of er in mij een schadelijke weg is en leid mij op de weg die eeuwig is.<cite>Psalm 139:23, 24</cite></blockquote><blockquote>Laten we onze levensweg onderzoeken en bestuderen, en laten we teruggaan naar Jehovah.<cite>Klaagliederen 3:40</cite></blockquote><blockquote>Blijf onderzoeken of je in het geloof bent, blijf jezelf toetsen. Jullie weten toch dat Jezus Christus in eendracht met jullie is? Anders zouden jullie afgekeurd zijn.<cite>2 Korinthiërs 13:5</cite></blockquote></details>
+<details><summary>Zegeningen opschrijven en onthouden</summary><blockquote>Ik zal Jehovah loven. Mag ik nooit vergeten wat hij allemaal heeft gedaan.<cite>Psalm 103:2</cite></blockquote><blockquote>Wat hebt u veel gedaan, Jehovah, mijn God, uw wonderen en uw gedachten voor ons. Niemand is met u te vergelijken. Als ik zou proberen erover te vertellen en te praten, zou het te veel zijn om op te sommen!<cite>Psalm 40:5</cite></blockquote><blockquote>In die tijd spraken degenen met ontzag voor Jehovah met elkaar, ieder met zijn naaste, en Jehovah had er aandacht voor en luisterde. Er werd in zijn aanwezigheid een gedenkboek geschreven voor degenen die ontzag voor Jehovah hebben en voor degenen die mediteren over zijn naam.<cite>Maleachi 3:16</cite></blockquote></details>
+</div>
+</section>
+<section id="v-zegeningen" hidden>
+<h2>Al mijn zegeningen</h2><div id="lees"></div>
+</section>
+</main>
+<button id="plus" aria-label="Iets inplannen" hidden>+</button>
+<dialog id="nieuw"><b>Iets inplannen</b><input id="nn" placeholder="Wat?" maxlength="80"><input id="nd" type="date" aria-label="Datum"><input id="nt" type="time" aria-label="Tijd"><button id="nk">Annuleren</button> <button id="no">Toevoegen</button></dialog>
+<dialog id="kies"><div id="kinhoud"></div><button id="ks">Sluiten</button></dialog>
+<dialog id="kleuren"><b>Kleurthema</b><div id="stalen"></div><button id="kleurdicht">Sluiten</button></dialog>
+<div id="hint" hidden></div>
+<nav></nav>
+<script>
+const EN={"Vandaag": "Today", "Mijn dag": "My day", "Laden…": "Loading…", "Overzicht": "Home", "Agenda": "Planner", "Teksten": "Scriptures", "Deze week": "This week", "Mijn tijden": "My times", "Journalling telt mee": "Journalling counts", "Tik op de naam van een taak voor een aanmoedigende tekst.": "Tap a task name for an encouraging scripture.", "Dagtekst": "Daily text", "Persoonlijk gebed": "Personal prayer", "Bijbel lezen": "Bible reading", "Tekst": "Text", "Gebed": "Prayer", "Bijbel": "Bible", " (telt niet mee)": " (doesn’t count)", "Alles gelukt. Vertel Jehovah er in je gebed over en geniet van dit fijne gevoel.": "All done. Tell Jehovah about it in prayer and enjoy this good feeling.", "Een kruisje is geen mislukking van jou als persoon. Jehovah ziet je moeite, en morgen begin je opnieuw.": "A cross doesn’t make you a failure. Jehovah sees your effort, and tomorrow you start again.", "van de": "of", "gelukt vandaag. Elke stap telt.": "done today. Every step counts.", "van": "of", "dag": "day", "dagen": "days", "hele dag": "all day", "gelukt": "done", "niet gelukt": "not done", "Open de dagtekst ›": "Open the daily text ›", "Toon dag": "Show day", "Toon week": "Show week", "Wis?": "Delete?", "ma": "Mon", "di": "Tue", "wo": "Wed", "do": "Thu", "vr": "Fri", "za": "Sat", "zo": "Sun", "Welke zegening heeft Jehovah mij vandaag gegeven?": "What blessing did Jehovah give me today?", "Extra vraag (als je wilt)": "Extra question (if you like)", "Al mijn zegeningen": "All my blessings", "Eén zin is genoeg.": "One sentence is enough.", "Wat je in je journal schrijft, verschijnt hier.": "What you write in your journal appears here.", "Waar ik het voor doe": "Why I do it", "Aanmoediging per taak": "Encouragement for each task", "Dagtekst en Bijbel lezen": "Daily text and Bible reading", "Als volhouden moeilijk is": "When it’s hard to keep going", "Iets inplannen": "Plan something", "Wat?": "What?", "Annuleren": "Cancel", "Toevoegen": "Add", "Sluiten": "Close", "Opslaan lukte niet. Controleer je verbinding en tik nog eens.": "Saving failed. Check your connection and tap again.", "Opslaan lukt niet in deze weergave.": "Saving doesn’t work in this view.", "Je gegevens worden alleen in deze browser bewaard.": "Your data is only stored in this browser.", "Je gegevens laden niet. Controleer je verbinding en open de app opnieuw.": "Your data isn’t loading. Check your connection and reopen the app.", "Laden lukte niet. Open de app opnieuw.": "Loading failed. Reopen the app.", "Vertrouw op Jehovah met heel je hart en vertrouw niet op je eigen verstand. Houd hem voor ogen in al je wegen en hij zal je paden rechtmaken.": "Trust in Jehovah with all your heart, and do not rely on your own understanding. In all your ways take notice of him, and he will make your paths straight.", "Spreuken 3:5, 6": "Proverbs 3:5, 6", "Wat je ook doet, doe je werk met hart en ziel alsof het voor Jehovah is en niet voor mensen.": "Whatever you are doing, work at it whole-souled as for Jehovah, and not for men.", "Kolossenzen 3:23": "Colossians 3:23", "Wees wijs, mijn zoon, en verheug mijn hart, dan heb ik een weerwoord voor hem die mij belastert.": "Be wise, my son, and make my heart rejoice, so that I can make a reply to him who taunts me.", "Spreuken 27:11": "Proverbs 27:11", "De mens moet niet alleen van brood leven, maar van elk woord dat uit Jehovah’s mond komt.": "Man must live, not on bread alone, but on every word that comes from Jehovah’s mouth.", "Mattheüs 4:4": "Matthew 4:4", "Leg je last neer bij Jehovah en hij zal je steunen. Nooit zal hij toelaten dat de rechtvaardige ten val komt.": "Throw your burden on Jehovah, and he will sustain you. Never will he allow the righteous one to fall.", "Psalm 55:22": "Psalm 55:22", "Jehovah is dicht bij iedereen die hem aanroept, iedereen die hem aanroept in oprechtheid.": "Jehovah is near to all those calling on him, to all who call on him in truth.", "Psalm 145:18": "Psalm 145:18", "Maak je nergens zorgen over, maar maak bij alles je verzoeken aan God bekend door te bidden, te smeken en te danken. Dan zal de vrede van God, die alle begrip te boven gaat, je hart en je verstand beschermen door Christus Jezus.": "Do not be anxious over anything, but in everything by prayer and supplication along with thanksgiving, let your petitions be made known to God; and the peace of God that surpasses all understanding will guard your hearts and your mental powers by means of Christ Jesus.", "Filippenzen 4:6, 7": "Philippians 4:6, 7", "Denk diep na over deze dingen, ga er helemaal in op, zodat iedereen je vooruitgang kan zien.": "Ponder over these things; be absorbed in them, so that your advancement may be plainly seen by all people.", "1 Timotheüs 4:15": "1 Timothy 4:15", "Versterk dus de slappe handen en de wankele knieën.": "Therefore, strengthen the hands that hang down and the feeble knees.", "Hebreeën 12:12": "Hebrews 12:12", "Laten we er dus nooit mee ophouden het goede te doen, want te zijner tijd zullen we oogsten als we het niet opgeven.": "So let us not give up in doing what is fine, for in due time we will reap if we do not tire out.", "Galaten 6:9": "Galatians 6:9", "Gods Woord lezen": "Reading God’s Word", "Nadenken en journalling": "Reflection and journalling", "Tekst van vandaag": "Today’s scripture", "Nadenken over Jehovah en zijn Woord": "Reflecting on Jehovah and his Word", "Terugkijken en jezelf onderzoeken": "Looking back and examining yourself", "Zegeningen opschrijven en onthouden": "Writing down and remembering blessings", "Ik zal mediteren over alles wat u doet en nadenken over uw daden.": "And I will meditate on all your activity and ponder over your dealings.", "Psalm 77:12": "Psalm 77:12", "Laten mijn gedachten aangenaam voor hem zijn. Ik zal vreugde vinden in Jehovah.": "Let my thoughts be pleasing to him. I will rejoice in Jehovah.", "Psalm 104:34": "Psalm 104:34", "Maar Maria bewaarde al die woorden in haar hart en dacht na over de betekenis ervan.": "But Mary began to preserve all these sayings, drawing conclusions in her heart.", "Lukas 2:19": "Luke 2:19", "Doorgrond mij, God, en ken mijn hart. Onderzoek mij en ken mijn angstige gedachten. Zie of er in mij een schadelijke weg is en leid mij op de weg die eeuwig is.": "Search through me, O God, and know my heart. Examine me, and know my anxious thoughts. See whether there is in me any harmful way, and lead me in the way of eternity.", "Psalm 139:23, 24": "Psalm 139:23, 24", "Laten we onze levensweg onderzoeken en bestuderen, en laten we teruggaan naar Jehovah.": "Let us examine and scrutinize our ways, and let us return to Jehovah.", "Klaagliederen 3:40": "Lamentations 3:40", "Blijf onderzoeken of je in het geloof bent, blijf jezelf toetsen. Jullie weten toch dat Jezus Christus in eendracht met jullie is? Anders zouden jullie afgekeurd zijn.": "Keep testing whether you are in the faith; keep proving what you yourselves are. Or do you not recognize that Jesus Christ is in union with you? Unless you are disapproved.", "2 Korinthiërs 13:5": "2 Corinthians 13:5", "Ik zal Jehovah loven. Mag ik nooit vergeten wat hij allemaal heeft gedaan.": "Let me praise Jehovah; may I never forget all that he has done.", "Psalm 103:2": "Psalm 103:2", "Wat hebt u veel gedaan, Jehovah, mijn God, uw wonderen en uw gedachten voor ons. Niemand is met u te vergelijken. Als ik zou proberen erover te vertellen en te praten, zou het te veel zijn om op te sommen!": "How many things you have done, O Jehovah my God, your wonderful works and your thoughts toward us. None can compare to you; if I were to try to tell and speak of them, they would be too numerous to recount!", "Psalm 40:5": "Psalm 40:5", "In die tijd spraken degenen met ontzag voor Jehovah met elkaar, ieder met zijn naaste, en Jehovah had er aandacht voor en luisterde. Er werd in zijn aanwezigheid een gedenkboek geschreven voor degenen die ontzag voor Jehovah hebben en voor degenen die mediteren over zijn naam.": "At that time those who fear Jehovah spoke with one another, each one with his companion, and Jehovah kept paying attention and listening. And a book of remembrance was written before him for those fearing Jehovah and for those meditating on his name.", "Maleachi 3:16": "Malachi 3:16", "Een dagelijkse gewoonte opbouwen": "Building a daily habit", "Wat het je oplevert": "What it gives you", "Richting uit Gods Woord": "Direction from God’s Word", "Hoop en plezier in het lezen": "Hope and joy in reading", "Die hadden een betere instelling dan die in Thessalonika, want ze aanvaardden het woord heel bereidwillig en ze bestudeerden dagelijks de Schrift om te zien of het echt zo was.": "Now these were more noble-minded than those in Thessalonica, for they accepted the word with the greatest eagerness, carefully examining the Scriptures daily to see whether these things were so.", "Handelingen 17:11": "Acts 17:11", "Dit wetboek moet op je lippen blijven en je moet er dag en nacht met gedempte stem in lezen, zodat je je strikt zult houden aan alles wat erin staat. Want dan zul je succes hebben en dan zul je je verstandig gedragen.": "This book of the Law should not depart from your mouth, and you must read it in an undertone day and night, in order to observe carefully all that is written in it; for then your way will be successful and then you will act wisely.", "Jozua 1:8": "Joshua 1:8", "Zodra hij op de troon van zijn koninkrijk heeft plaatsgenomen, moet hij voor zichzelf in een boek een afschrift maken van deze wet, aan de hand van het exemplaar dat door de Levitische priesters wordt bewaard. Hij moet het bij zich houden en hij moet er alle dagen van zijn leven in lezen. Zo leert hij ontzag te hebben voor Jehovah, zijn God, en zich aan alle woorden van deze wet en deze voorschriften te houden door ze na te leven.": "When he takes his seat on the throne of his kingdom, he must write for himself in a book a copy of this Law, taken from the one kept by the Levitical priests. It is to remain with him, and he must read from it all the days of his life, so that he may learn to fear Jehovah his God and to observe all the words of this Law and these regulations by carrying them out.", "Deuteronomium 17:18, 19": "Deuteronomy 17:18, 19", "Hij vindt vreugde in de wet van Jehovah en leest zijn wet met gedempte stem, dag en nacht. Hij zal zijn als een boom geplant aan waterstromen, een boom die op de juiste tijd vrucht draagt, waarvan de bladeren niet verdorren. Hij zal slagen in alles wat hij doet.": "But his delight is in the law of Jehovah, and he reads His law in an undertone day and night. He will be like a tree planted by streams of water, a tree that produces fruit in its season, the foliage of which does not wither. And everything he does will succeed.", "Psalm 1:2, 3": "Psalm 1:2, 3", "De wet van Jehovah is volmaakt en herstelt kracht. De richtlijn van Jehovah is betrouwbaar en maakt de onervarene wijs.": "The law of Jehovah is perfect, restoring strength. The reminder of Jehovah is trustworthy, making the inexperienced one wise.", "Psalm 19:7": "Psalm 19:7", "Dit zegt Jehovah, je Terugkoper, de Heilige van Israël: Ik, Jehovah, ben je God, degene die je leert wat goed voor je is, degene die je leidt op de weg die je moet gaan. Luisterde je maar naar mijn geboden! Dan zou je vrede worden als een rivier en je rechtvaardigheid als de golven van de zee.": "This is what Jehovah says, your Repurchaser, the Holy One of Israel: I, Jehovah, am your God, the One teaching you to benefit yourself, the One guiding you in the way you should walk. If only you would pay attention to my commandments! Then your peace would become just like a river and your righteousness like the waves of the sea.", "Jesaja 48:17, 18": "Isaiah 48:17, 18", "Uw woord is een lamp voor mijn voet en een licht op mijn pad.": "Your word is a lamp to my foot, and a light for my path.", "Psalm 119:105": "Psalm 119:105", "De hele Schrift is door God geïnspireerd en nuttig om te onderwijzen, terecht te wijzen, dingen recht te zetten en te corrigeren in rechtvaardigheid, zodat een man van God volledig bekwaam is, helemaal toegerust voor elk goed werk.": "All Scripture is inspired of God and beneficial for teaching, for reproving, for setting things straight, for disciplining in righteousness, so that the man of God may be fully competent, completely equipped for every good work.", "2 Timotheüs 3:16, 17": "2 Timothy 3:16, 17", "Want het woord van God is levend en er gaat kracht van uit. Het is scherper dan een tweesnijdend zwaard en dringt diep door: het scheidt ziel en geest, en gewrichten van het merg. Het kan gedachten en bedoelingen van het hart onderscheiden.": "For the word of God is alive and exerts power and is sharper than any two-edged sword and pierces even to the dividing of soul and spirit, and of joints from the marrow, and is able to discern thoughts and intentions of the heart.", "Hebreeën 4:12": "Hebrews 4:12", "Alles wat vroeger is geschreven, is geschreven om ons iets te leren, zodat we door onze volharding en door de troost uit de Schrift hoop krijgen.": "For all the things that were written beforehand were written for our instruction, so that through our endurance and through the comfort from the Scriptures we might have hope.", "Romeinen 15:4": "Romans 15:4", "Ontwikkel als pasgeboren baby’s een verlangen naar de zuivere melk van het woord. Dan zullen jullie door middel daarvan groeien en redding bereiken.": "As newborn infants, form a longing for the unadulterated milk of the word, so that by means of it you may grow to salvation.", "1 Petrus 2:2": "1 Peter 2:2", "Hoe lief heb ik uw wet! De hele dag overdenk ik die.": "How I do love your law! I ponder over it all day long.", "Psalm 119:97": "Psalm 119:97"};
+const vragenEn=["What am I grateful to Jehovah for today?", "Which thought from my Bible reading stays with me?", "Where did I notice Jehovah’s help?", "What do I want to talk about with Jehovah tomorrow?", "How could I encourage someone today?", "What went well, however small?", "What do I want to trust Jehovah with?", "Which of Jehovah’s qualities did I see today?", "Which prayer has Jehovah answered lately?", "What brought me closer to Jehovah today?", "How can I apply today’s daily text?", "Which worry do I want to leave with Jehovah?", "What did I learn about Jehovah today?", "How did I make Jehovah’s heart rejoice today?", "Who in the congregation can I build up this week?", "What in creation made me think of Jehovah today?", "Which difficulty have I endured with Jehovah’s help?", "Where do I need Jehovah’s help most right now?", "Which question am I still seeking Jehovah’s answer to?", "Which Bible example do I want to imitate, and why?", "What was hard today, and what do I want to tell Jehovah about it?", "Who in my life am I thankful to Jehovah for?", "Which Bible counsel protected me this week?", "Where do I want to make spiritual progress?", "How did I show patience or goodness today?", "Which of Jehovah’s promises do I look forward to most?", "Which song or thought gave me courage today?", "When did I feel close to Jehovah today?", "What do I want to do better tomorrow with Jehovah’s help?", "Which fruit of the spirit did I need today?", "How can I lean more on Jehovah tomorrow?"];
+let ui={};try{ui=JSON.parse(localStorage.getItem('mijndag-ui'))||{}}catch(e){}
+let taal='nl';if(ui.thema)document.documentElement.dataset.theme=ui.thema;
+const T=s=>taal==='en'&&EN[s]||s;
+const donker=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+function vertaal(){
+  const w=document.createTreeWalker(document.body,4);let n;
+  while(n=w.nextNode()){
+    if(n.parentNode.closest('script,textarea,#lees,#terugw p'))continue;
+    if(n.o===undefined)n.o=n.nodeValue;
+    const k=n.o.trim(),v=taal==='en'&&EN[k]?n.o.replace(k,EN[k]):n.o;
+    if(n.nodeValue!==v)n.nodeValue=v;
+  }
+  document.documentElement.lang=taal;
+  document.getElementById('journal').placeholder=T('Eén zin is genoeg.');document.getElementById('nn').placeholder=T('Wat?');
+  const l=document.getElementById('licht');l.textContent=donker()?'☀':'☾';l.setAttribute('aria-label',donker()?'Light mode':'Dark mode');
+}
+document.querySelectorAll('#v-teksten cite').forEach(c=>c.dataset.r=c.textContent);
+document.querySelectorAll('#v-teksten blockquote').forEach(q=>q.dataset.t=q.firstChild.nodeValue);
+function bewaarUi(){try{localStorage.setItem('mijndag-ui',JSON.stringify(ui))}catch(e){}}
+document.getElementById('licht').onclick=()=>{ui.thema=donker()?'light':'dark';document.documentElement.dataset.theme=ui.thema;bewaarUi();pasKleur();vertaal()};
+const doelen=[['d','Dagtekst','07:00','var(--t1)'],['g','Persoonlijk gebed','07:15','var(--t2)'],['b','Bijbel lezen','19:00','var(--t3)'],['j','Journalling','21:00','var(--t4)']];
+const vragen=['Waar ben ik Jehovah vandaag dankbaar voor?','Welke gedachte uit mijn Bijbellezen blijft me bij?','Waarin heb ik Jehovahs hulp gemerkt?','Wat wil ik morgen met Jehovah bespreken?','Hoe kon ik vandaag iemand aanmoedigen?','Wat ging goed, hoe klein ook?','Waarover wil ik op Jehovah vertrouwen?',
+'Welke eigenschap van Jehovah heb ik vandaag gezien?','Welk gebed heeft Jehovah de laatste tijd verhoord?','Wat heeft mij vandaag dichter bij Jehovah gebracht?','Hoe kan ik de dagtekst van vandaag toepassen?','Welke zorg wil ik bij Jehovah neerleggen?','Wat heb ik vandaag over Jehovah geleerd?','Hoe heb ik vandaag Jehovahs hart blij gemaakt?','Wie in de gemeente kan ik deze week opbouwen?','Wat in de schepping deed me vandaag aan Jehovah denken?','Welke moeilijkheid heb ik met Jehovahs hulp doorstaan?','Waarbij heb ik Jehovahs hulp nu het meest nodig?','Op welke vraag zoek ik nog een antwoord van Jehovah?','Welk Bijbels voorbeeld wil ik navolgen, en waarom?','Wat was vandaag moeilijk, en wat wil ik Jehovah daarover vertellen?','Voor wie in mijn leven ben ik Jehovah dankbaar?','Welke raad uit de Bijbel heeft me deze week beschermd?','Waarin wil ik geestelijk vooruitgaan?','Hoe heb ik vandaag geduld of goedheid getoond?','Naar welke belofte van Jehovah kijk ik het meest uit?','Welk lied of welke gedachte gaf me vandaag moed?','Wanneer voelde ik me vandaag dicht bij Jehovah?','Wat wil ik morgen met Jehovahs hulp beter doen?','Welke vrucht van de geest had ik vandaag nodig?','Hoe kan ik morgen meer op Jehovah steunen?'];
+function vraagVoor(dt){
+  const n=Math.floor(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())/864e5);
+  let s=(Math.floor(n/vragen.length)*2654435761)>>>0;
+  const toeval=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+  const v=(taal==='en'?vragenEn:vragen).slice();
+  for(let i=v.length-1;i>0;i--){const k=Math.floor(toeval()*(i+1));[v[i],v[k]]=[v[k],v[i]]}
+  return v[n%v.length];
+}
+const $=id=>document.getElementById(id);
+const sleutel=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const datumVan=k=>{const [j,m,d]=k.split('-').map(Number);return new Date(j,m-1,d)};
+const nl=(d,o)=>d.toLocaleDateString(taal==='en'?'en-GB':'nl-NL',o);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+document.querySelectorAll('.thema details').forEach(d=>{const s=d.querySelector('summary'),h=el('h3','',s.textContent);s.remove();d.replaceWith(h,...d.childNodes)});
+let themaKeuze='Alles';
+function toonThema(){$('themalijst').hidden=themaKeuze!=='Alles';document.querySelectorAll('.thema').forEach(t=>t.hidden=t.dataset.naam!==themaKeuze);[...$('themas').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.n===themaKeuze))}
+function kiesThema(n){themaKeuze=n;toonThema();scrollTo(0,0)}
+['Alles',...[...document.querySelectorAll('.thema')].map(t=>t.dataset.naam)].forEach(n=>{const b=el('button','',n);b.dataset.n=n;b.setAttribute('role','tab');b.onclick=()=>{kiesThema(n);b.scrollIntoView({inline:'center',block:'nearest'})};$('themas').append(b)});
+document.querySelectorAll('.thema').forEach(t=>{const b=el('button'),n=t.querySelectorAll('blockquote').length;b.append(el('b','',t.querySelector('h2').textContent),el('small','',t.querySelector('.zin').textContent),el('span','',n+(n===1?' tekst':' teksten')));b.onclick=()=>kiesThema(t.dataset.naam);$('themalijst').append(b)});
+toonThema();
+const KLEUREN={
+  paars:['Paars',['#4a2a6b','#5b3c88','#f3f0f8','#e1dbea','#4a2a6b','#7a4f9e','#5b3c88','#8a6bb5'],['#2a1a42','#bda2e6','#1e1a24','#373041','#24123f','#121014']],
+  blauw:['Blauw',['#1f3f6b','#2b5fa8','#eef3fa','#d8e2f0','#1f3f6b','#3a6fb5','#2b5fa8','#5b8fd1'],['#13284a','#9cc3ff','#171d26','#2c3646','#0d2547','#101318']],
+  groen:['Groen',['#1f5a3d','#2e7d55','#eef6f1','#d6e8dd','#1f5a3d','#3f8f66','#2e7d55','#5fa883'],['#123826','#8fd6ae','#161f1a','#2b3a31','#0f3322','#0f1411']],
+  turkoois:['Turkoois',['#0f5560','#157a86','#ecf6f7','#d2e7ea','#0f5560','#2e8f9a','#157a86','#4fb0ba'],['#0a3238','#86d4dc','#151f21','#29393c','#08333a','#0e1415']],
+  bordeaux:['Bordeaux',['#6b1f2f','#9a2f45','#f9eff1','#eed8dc','#6b1f2f','#a8475c','#8a2a3e','#c2687b'],['#3d1119','#f0a3b2','#221719','#3d2b2e','#3a0f18','#150f10']],
+  amber:['Amber',['#7a4a12','#a8641a','#fbf4ea','#efe0cb','#7a4a12','#b87a2e','#a0601a','#d39a52'],['#3f2709','#f2c48a','#221d16','#3d3428','#3a2306','#14110d']],
+  roze:['Roze',['#7a2c5c','#a8407f','#faeff5','#efd7e5','#7a2c5c','#b85a91','#a8407f','#d083b1'],['#401632','#f2a6d2','#221820','#3d2c37','#3d0f2c','#140f13']],
+  grijs:['Grijs',['#34383f','#4f5662','#f2f3f5','#dfe1e5','#34383f','#5d6573','#4f5662','#7e8796'],['#1d2025','#c3c9d4','#1c1e22','#33363c','#1d2025','#111214']]
+};
+function pasKleur(){
+  const k=KLEUREN[ui.kleur]||KLEUREN.paars,s=document.documentElement.style,l=k[1],d=k[2];
+  [1,2,3,4].forEach(i=>s.setProperty('--t'+i,l[3+i]));
+  const w=donker()?{'--kop':d[0],'--blauw':d[1],'--vlak':d[2],'--line':d[3],'--op':d[4],'--bg':d[5]}:{'--kop':l[0],'--blauw':l[1],'--vlak':l[2],'--line':l[3],'--op':'#fff','--bg':'#fff'};
+  Object.entries(w).forEach(([n,v])=>s.setProperty(n,v));
+  [...$('stalen').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(KLEUREN[ui.kleur]?ui.kleur:'paars')));
+}
+Object.entries(KLEUREN).forEach(([id,[naam,l]])=>{const b=el('button'),i=el('i');b.dataset.k=id;i.style.background='linear-gradient(135deg,'+l[0]+','+l[7]+')';b.append(i,el('span','',naam));b.onclick=()=>{ui.kleur=id;bewaarUi();pasKleur()};$('stalen').append(b)});
+$('kleurknop').onclick=()=>$('kleuren').showModal();$('kleurdicht').onclick=()=>$('kleuren').close();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{pasKleur();vertaal()})}catch(e){}
+pasKleur();
+let data={},dag=new Date(),tab='home',klaar=false,col=null,wacht=Promise.resolve(),timer,vuil=null;
+const inst=()=>data.instel||{};
+const metJ=(k=sleutel(new Date()))=>{const l=inst().jLog;if(!l)return !inst().geenJ;return l.filter(e=>e.van<=k).pop()?.aan??true};
+const tekstBij={d:['Mattheüs 4:4'],g:['Psalm 55:22','Psalm 145:18','Filippenzen 4:6, 7'],b:['Mattheüs 4:4','Psalm 1:2, 3','Psalm 119:105'],j:['1 Timotheüs 4:15','Psalm 103:2','Maleachi 3:16']};
+const versen=c=>[...document.querySelectorAll('#v-teksten blockquote')].filter(q=>tekstBij[c].includes(q.querySelector('cite').dataset.r)).map(maakVers);
+function maakVers(q){const b=el('blockquote');b.append(document.createTextNode(q.dataset.t),el('cite','',q.querySelector('cite').dataset.r));return b}
+function dagVers(dt){
+  const p=[...document.querySelectorAll('#v-teksten blockquote')],n=Math.floor(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())/864e5);
+  let s=((Math.floor(n/p.length)+7919)*2246822519)>>>0;
+  const r=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+  for(let i=p.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[p[i],p[k]]=[p[k],p[i]]}
+  return p[n%p.length];
+}
+let maandStap=0,perDag=false,kiesDag=null;
+const tijd=c=>(inst().tijden||{})[c]||doelen.find(x=>x[0]===c)[2];
+const scores=k=>doelen.filter(x=>x[0]!=='j'||metJ(k)).map(x=>(data[k]||{})[x[0]]);
+let uitDb=false,stopDb=null;
+function naarLokaal(){if(!col)return;col=null;try{stopDb&&stopDb()}catch(e){}try{localStorage.setItem('mijndag-lokaal','1');localStorage.setItem('mijndag',JSON.stringify(data))}catch(e){}$('opslag').textContent=T('Je gegevens worden alleen in deze browser bewaard.')}
+function bewaar(id){
+  const kopie=JSON.parse(JSON.stringify(data[id]));
+  if(col){wacht=wacht.then(()=>col.doc(id).set(kopie)).then(()=>{$('opslag').textContent=''}).catch(()=>{if(!uitDb)return naarLokaal();$('opslag').textContent=T('Opslaan lukte niet. Controleer je verbinding en tik nog eens.')})}
+  else{try{localStorage.setItem('mijndag',JSON.stringify(data))}catch(e){$('opslag').textContent=T('Opslaan lukt niet in deze weergave.')}}
+}
+const alles=k=>k!=='instel'&&scores(k).every(x=>x===1);
+function zet(k,w){const voor=alles(k);data[k]=Object.assign({},data[k],w);bewaar(k);teken();if(!voor&&alles(k))confetti()}
+let geluid=null;
+function tada(){
+  try{
+    geluid=geluid||new (window.AudioContext||window.webkitAudioContext)();
+    const a=geluid;a.resume?.();const nu=a.currentTime+.03,uit=a.createDynamicsCompressor(),vol=a.createGain();vol.gain.value=.9;uit.connect(vol);vol.connect(a.destination);
+    const koper=(f,t,duur,sterk,trilt)=>[-20,3,16].forEach(cent=>{
+      const o=a.createOscillator(),g=a.createGain(),fl=a.createBiquadFilter();
+      o.type='sawtooth';o.frequency.setValueAtTime(f*.86,t);o.frequency.exponentialRampToValueAtTime(f*1.012,t+.07);o.frequency.exponentialRampToValueAtTime(f,t+.12);o.detune.value=cent+(Math.random()*10-5);
+      if(trilt){const l=a.createOscillator(),lg=a.createGain();l.frequency.setValueAtTime(4,t);l.frequency.linearRampToValueAtTime(6.5,t+duur);lg.gain.setValueAtTime(10,t);lg.gain.linearRampToValueAtTime(42,t+.6);l.connect(lg);lg.connect(o.detune);l.start(t);l.stop(t+duur+.1)}
+      fl.type='lowpass';fl.Q.value=1;fl.frequency.setValueAtTime(300,t);fl.frequency.exponentialRampToValueAtTime(1500,t+.05);fl.frequency.exponentialRampToValueAtTime(800,t+duur);
+      const top=sterk/3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(top,t+.02);g.gain.setValueAtTime(top*.85,t+duur*.75);g.gain.exponentialRampToValueAtTime(.0001,t+duur);
+      o.connect(fl);fl.connect(g);g.connect(uit);o.start(t);o.stop(t+duur+.05)});
+    const ruis=(t,duur,sterk,hoog)=>{const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*duur,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+      n.buffer=b;const fl=a.createBiquadFilter(),g=a.createGain();fl.type=hoog?'highpass':'lowpass';fl.frequency.value=hoog?5000:180;
+      g.gain.setValueAtTime(sterk,t);g.gain.exponentialRampToValueAtTime(.0001,t+duur);n.connect(fl);fl.connect(g);g.connect(uit);n.start(t)};
+    const pauk=(t)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(55,t+.4);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g);g.connect(uit);o.start(t);o.stop(t+.65)};
+    const tink=(f,t,duur,sterk)=>[[1,1],[2,.35],[3,.12]].forEach(([m,s])=>{
+      const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*m;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(sterk*s,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+duur);
+      o.connect(g);g.connect(uit);o.start(t);o.stop(t+duur+.05)});
+    const noot=(f,t,duur,sterk,trilt)=>{koper(f,t,duur,sterk*.7,trilt);tink(f,t,Math.min(duur,.7),sterk*.3)};
+    const t1=nu,t2=nu+.1,t3=nu+.33,t4=nu+.46;
+    noot(261.6,t1,.1,.6);
+    noot(329.6,t2,.1,.6);
+    noot(392,t3,.12,.65);
+    [130.8,261.6,329.6,392,523.3].forEach((f,i)=>koper(f,t4,1.4,i===4?.35:.26,true));tink(523.3,t4,1.1,.2);
+    pauk(t4);ruis(t4,1.1,.08,true);
+  }catch(e){}
+}
+function confetti(){
+  tada();
+  const c=el('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30';document.body.append(c);
+  const r=devicePixelRatio||1,W=innerWidth,H=innerHeight,D=Math.hypot(W,H),g=c.getContext('2d');c.width=W*r;c.height=H*r;g.scale(r,r);
+  const kl=['#bda2e6','#7a4f9e','#e6d8ff','#f2c14e','#188038','#ff8fb1','#ffffff','#5b3c88'];
+  const ps=Array.from({length:170},(_,i)=>{const t=.55+Math.random()*.8,s=D*(.018+Math.random()*.017);
+    return{x:W-6,y:H-6,vx:-s*Math.cos(t),vy:-s*Math.sin(t),w:6+Math.random()*6,h:3+Math.random()*4,a:Math.random()*6,va:(Math.random()-.5)*.4,f:Math.random()*6,k:kl[i%kl.length],d:i<100?0:14}});
+  let n=0;const zw=D/3200;
+  (function stap(){g.clearRect(0,0,W,H);n++;let leeft=false;
+    ps.forEach(p=>{if(n<p.d)return leeft=true;p.vx*=.985;p.vy=p.vy*.985+zw;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;p.f+=.15;
+      if(p.y<H+20&&p.x>-20)leeft=true;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.scale(1,Math.cos(p.f));g.fillStyle=p.k;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()});
+    if(leeft&&n<400)requestAnimationFrame(stap);else c.remove()})();
+}
+function knoppen(rij,naam,nuW,uit,kies){
+  [[1,'✓','ok','gelukt'],[-1,'✗','no','niet gelukt']].forEach(([w,t,cl,l])=>{
+    const b=el('button',cl,t);b.disabled=uit;b.setAttribute('aria-label',naam+' '+T(l));b.setAttribute('aria-pressed',nuW===w);
+    b.onclick=()=>kies(nuW===w?0:w);rij.append(b)});
+}
+const kort={d:'Tekst',g:'Gebed',b:'Bijbel',j:'Journal'};
+function lijstVan(k){
+  const r=data[k]||{},extra=()=>(data[k].extra||[]).slice();
+  return doelen.map(([c,n,,kl])=>({c,n:T(n)+(c==='j'&&!metJ(k)?T(' (telt niet mee)'):''),kort:kort[c],t:(r.tijden||{})[c]||tijd(c),vast:!!(r.tijden||{})[c],k,kl,s:r[c],kies:w=>zet(k,{[c]:w})}))
+    .concat((r.extra||[]).map((x,i)=>({i,n:x.n,kort:x.n,t:x.t,s:x.s,kl:'#66607a',
+      kies:w=>{const e=extra();e[i]=Object.assign({},e[i],{s:w});zet(k,{extra:e})},
+      wis:()=>{const e=extra();e.splice(i,1);zet(k,{extra:e})}})))
+    .sort((a,b)=>String(a.t).localeCompare(String(b.t)));
+}
+function regel(x,uit,na=()=>{}){
+  const rij=el('div','blok'),s=el('span','',x.n);rij.style.setProperty('--k',x.kl);if(!x.c)s.append(el('small','',x.t||'hele dag'));rij.append(s);
+  knoppen(rij,x.n,x.s,uit,w=>{x.kies(w);na()});
+  if(x.wis){const weg=el('button','','🗑');weg.disabled=!klaar;weg.setAttribute('aria-label',x.n+' verwijderen');
+    weg.onclick=()=>{if(weg.textContent!=='Wis?'){weg.textContent='Wis?';return}x.wis();na()};rij.append(weg)}
+  if(x.c){
+    const v=el('div','vers');v.hidden=true;v.append(...versen(x.c));
+    s.tabIndex=0;s.setAttribute('role','button');s.onclick=()=>{v.hidden=!v.hidden};s.onkeydown=e=>{if(e.key==='Enter')s.onclick()};
+    if(x.c==='d'){const a=el('a','','Open de dagtekst ›');a.href='https://wol.jw.org/'+(taal==='en'?'en/wol/dt/r1/lp-e/':'nl/wol/dt/r18/lp-o/')+x.k.split('-').map(Number).join('/');a.target='_blank';a.rel='noopener';a.onclick=e=>e.stopPropagation();s.append(a)}
+    rij.append(v);
+  }
+  return rij;
+}
+let wk=new Date(),sleep=false,doel=null;
+function tijdBij(cel,p){
+  const u=Number(cel.dataset.u);if(u<0)return '';
+  const r=cel.getBoundingClientRect(),m=Math.min(11,Math.max(0,Math.floor((p.clientY-r.top)/r.height*12)))*5;
+  return String(u).padStart(2,'0')+':'+String(m).padStart(2,'0');
+}
+function wijs(cel,p){doel?.classList.remove('doel');doel=cel;cel?.classList.add('doel');$('hint').hidden=!cel;if(cel)$('hint').textContent=tijdBij(cel,p)||'hele dag'}
+const celBij=p=>document.elementFromPoint(p.clientX,p.clientY)?.closest('td[data-d]')||null;
+function verplaats(x,k,cel,p){
+  sleep=false;wijs(null);
+  if(!cel||!klaar)return teken();
+  const u=Number(cel.dataset.u),nk=cel.dataset.d,t=tijdBij(cel,p);
+  if(x.c){if(u<0||t===x.t)return teken();return zet(k,{tijden:Object.assign({},(data[k]||{}).tijden,{[x.c]:t})})}
+  const lijst=(data[k].extra||[]).slice(),item=Object.assign({},lijst[x.i],{t});
+  if(nk===k){lijst[x.i]=item;return zet(k,{extra:lijst})}
+  lijst.splice(x.i,1);zet(k,{extra:lijst});zet(nk,{extra:((data[nk]||{}).extra||[]).concat(item)});
+}
+function sleepbaar(b,x,k){
+  let wacht2,begin;
+  b.oncontextmenu=e=>e.preventDefault();
+  b.addEventListener('touchstart',e=>{begin=e.touches[0];wacht2=setTimeout(()=>{sleep=true;b.style.opacity=.45;navigator.vibrate?.(30)},350)},{passive:true});
+  b.addEventListener('touchmove',e=>{const p=e.touches[0];
+    if(!sleep){if(Math.hypot(p.clientX-begin.clientX,p.clientY-begin.clientY)>10)clearTimeout(wacht2);return}
+    e.preventDefault();if(p.clientY>innerHeight-130)scrollBy(0,12);else if(p.clientY<140)scrollBy(0,-12);wijs(celBij(p),p)},{passive:false});
+  b.addEventListener('touchend',e=>{clearTimeout(wacht2);if(!sleep)return;e.preventDefault();verplaats(x,k,celBij(e.changedTouches[0]),e.changedTouches[0])});
+  b.addEventListener('touchcancel',()=>{clearTimeout(wacht2);if(sleep)verplaats(x,k,null)});
+  if(matchMedia('(pointer:fine)').matches){b.draggable=true;
+    b.ondragstart=e=>{sleep={x,k};e.dataTransfer.setData('text','')};b.ondragend=()=>{if(sleep)verplaats(x,k,null)}}
+}
+function weekBeeld(){
+  const nu=sleutel(new Date()),start=(wk.getDay()+6)%7;
+  const dagen=[0,1,2,3,4,5,6].map(i=>new Date(wk.getFullYear(),wk.getMonth(),wk.getDate()-start+i));
+  const lijsten=dagen.map(d=>lijstVan(sleutel(d))),tabel=el('table'),kopRij=tabel.insertRow();
+  $('weeknaam').textContent=nl(dagen[0],{day:'numeric',month:'short'})+' – '+nl(dagen[6],{day:'numeric',month:'short'});
+  kopRij.append(el('th'));
+  dagen.forEach(d=>{const th=el('th',sleutel(d)===nu?'nu':'',nl(d,{weekday:'short'}));th.append(el('b','',d.getDate()));kopRij.append(th)});
+  for(let u=-1;u<24;u++){
+    if(u<0&&!lijsten.some(l=>l.some(x=>!x.t)))continue;
+    const tr=tabel.insertRow();tr.insertCell().textContent=u<0?'dag':String(u).padStart(2,'0')+':00';
+    dagen.forEach((d,i)=>{const td=tr.insertCell();td.dataset.d=sleutel(d);td.dataset.u=u;td.style.height=u<6?'36px':'60px';
+      td.ondragover=e=>{e.preventDefault();wijs(td,e)};td.ondrop=e=>{e.preventDefault();if(sleep.x)verplaats(sleep.x,sleep.k,td,e)};
+      lijsten[i].filter(x=>u<0?!x.t:x.t&&Number(x.t.slice(0,2))===u).forEach(x=>{
+        const b=el('button',x.s===1?'goed':x.s===-1?'mis':'',(x.s===1?'✓':x.s===-1?'✗':'')+T(x.kort));
+        b.style.setProperty('--k',x.kl);b.setAttribute('aria-label',x.n+' '+nl(d,{weekday:'long'}));
+        b.onclick=()=>{const k=sleutel(d);$('kinhoud').replaceChildren(el('b','',nl(d,{weekday:'long',day:'numeric',month:'long'})),regel(x,!klaar||k>nu,()=>$('kies').close()));$('kinhoud').querySelector('.vers')?.removeAttribute('hidden');vertaal();$('kies').showModal()};
+        if(x.t)b.append(el('small','',x.t));
+        sleepbaar(b,x,sleutel(d));td.append(b)})});
+  }
+  $('week').replaceChildren(tabel);
+}
+function weekStap(n){wk=new Date(wk.getFullYear(),wk.getMonth(),wk.getDate()+(perDag?1:7)*n);teken()}
+function dagBlok(k){
+  const nu=sleutel(new Date()),d=datumVan(k),uit=!klaar||k>nu;
+  const vak=el('div','dag'+(k===nu?' nu':'')),links=el('div','links',nl(d,{weekday:'short'})),items=el('div','items');
+  vak.id='d'+k;links.append(el('b','',d.getDate()));
+  lijstVan(k).filter(x=>x.c).forEach(x=>items.append(regel(x,uit)));
+  vak.append(links,items);return vak;
+}
+function teken(){
+  vertaal();
+  const nu=sleutel(new Date()),k=sleutel(dag);
+  $('kop').textContent=nl(tab==='journal'?dag:tab==='agenda'?wk:new Date(),{month:'long',year:'numeric'});
+  $('metj').checked=metJ();$('metj').disabled=!klaar;
+  if(tab==='home'){
+    const v=scores(nu),ok=v.filter(x=>x===1).length;
+    $('bericht').textContent=!klaar?'':ok===v.length?'Alles gelukt. Vertel Jehovah er in je gebed over en geniet van dit fijne gevoel.':v.some(x=>x===-1)?'Een kruisje is geen mislukking van jou als persoon. Jehovah ziet je moeite, en morgen begin je opnieuw.':ok+' '+T('van de')+' '+v.length+' '+T('gelukt vandaag. Elke stap telt.');
+    $('nuhier').replaceChildren(dagBlok(kiesDag||nu));
+    const ma=new Date();ma.setDate(ma.getDate()-(ma.getDay()+6)%7);
+    const dgn=[0,1,2,3,4,5,6].map(i=>sleutel(new Date(ma.getFullYear(),ma.getMonth(),ma.getDate()+i))).filter(id=>id<=nu),tw=$('terugw');
+    tw.replaceChildren(...doelen.map(([c,n])=>el('div','',T(n)+': '+dgn.filter(id=>(data[id]||{})[c]===1).length+' '+T('van')+' '+dgn.length+' '+T(dgn.length===1?'dag':'dagen'))));
+    dgn.forEach(id=>{const t=String((data[id]||{}).tekst||'').trim();if(t){const p=el('p');p.append(el('cite','',nl(datumVan(id),{weekday:'long'})),t);tw.append(p)}});
+    const nd=new Date(new Date().getFullYear(),new Date().getMonth()+maandStap,1),j=nd.getFullYear(),m=nd.getMonth(),kal=$('kal');
+    $('maand').textContent=nl(nd,{month:'long',year:'numeric'});kal.textContent='';
+    ['ma','di','wo','do','vr','za','zo'].forEach(n=>kal.append(el('small','',n)));
+    for(let i=(new Date(j,m,1).getDay()+6)%7;i>0;i--)kal.append(el('span'));
+    for(let n=1;n<=new Date(j,m+1,0).getDate();n++){
+      const id=sleutel(new Date(j,m,n)),s=scores(id);
+      const b=el('button',s.every(x=>x===1)?'goed':s.some(x=>x===1)?'deels':s.some(x=>x===-1)?'mis':'',n);
+      if(id===(kiesDag||nu))b.style.outline='3px solid var(--blauw)';b.disabled=id>nu;b.onclick=()=>{kiesDag=id===nu?null:id;naar('home')};kal.append(b)}
+  }
+  if(tab==='agenda'){
+    $('wissel').textContent=perDag?'Toon week':'Toon dag';
+    if(perDag){$('weeknaam').textContent=nl(wk,{weekday:'long',day:'numeric',month:'short'});$('week').replaceChildren(dagBlok(sleutel(wk)))}
+    else if(!sleep)weekBeeld();
+  }
+  if(tab==='journal'){
+    $('datum').textContent=(k===nu?T('Vandaag')+', ':'')+nl(dag,{weekday:'short',day:'numeric',month:'long'});
+    $('volgende').disabled=k>=nu;$('vraag').textContent=vraagVoor(dag);$('journal').disabled=!klaar;
+    if(document.activeElement!==$('journal'))$('journal').value=(data[k]||{}).tekst||'';
+    terugblik();
+  }
+  if(tab==='zegeningen')terugblik();
+  vertaal();
+}
+function naar(t,k){
+  spoel();tab=t;if(k)wk=datumVan(k);
+  ['home','agenda','journal','zegeningen','teksten'].forEach(n=>$('v-'+n).hidden=n!==t);
+  [...document.querySelector('nav').children].forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));
+  $('plus').hidden=t!=='agenda';$('vandaag').hidden=t==='teksten'||t==='zegeningen';teken();
+  scrollTo(0,0);
+}
+[['home','Overzicht'],['journal','Journal'],['zegeningen','Zegeningen'],['teksten','Teksten']].forEach(([t,n])=>{const b=el('button','',n);b.dataset.t=t;b.onclick=()=>naar(t);document.querySelector('nav').append(b)});
+$('vandaag').onclick=()=>{spoel();dag=new Date();wk=new Date();kiesDag=null;naar(tab)};
+$('wv').onclick=()=>weekStap(-1);$('wn').onclick=()=>weekStap(1);$('ks').onclick=()=>$('kies').close();
+$('plus').onclick=()=>{if(!klaar)return;$('nn').value='';$('nd').value=sleutel(new Date());$('nt').value='';$('nieuw').showModal()};
+$('nk').onclick=()=>$('nieuw').close();
+$('no').onclick=()=>{const n=$('nn').value.trim(),k=$('nd').value;if(!n||!k)return;$('nieuw').close();zet(k,{extra:((data[k]||{}).extra||[]).concat({n,t:$('nt').value,s:0})});naar('agenda',k)};
+function spoel(){clearTimeout(timer);if(vuil){const id=vuil;vuil=null;bewaar(id);terugblik()}}
+function terugblik(){
+  const lees=$('lees');lees.textContent='';
+  Object.keys(data).filter(id=>id!=='instel'&&String(data[id].tekst||'').trim()).sort().reverse().forEach(id=>{
+    const p=el('p');p.append(el('cite','',nl(datumVan(id),{weekday:'short',day:'numeric',month:'long',year:'numeric'})),String(data[id].tekst));lees.append(p)});
+  if(klaar&&!lees.firstChild)lees.textContent=T('Wat je in je journal schrijft, verschijnt hier.');
+}
+$('journal').oninput=e=>{const k=sleutel(dag);data[k]=Object.assign({},data[k],{tekst:e.target.value});vuil=k;clearTimeout(timer);timer=setTimeout(spoel,1200)};
+$('journal').onblur=spoel;
+document.addEventListener('visibilitychange',spoel);
+$('metj').onchange=e=>{const nu=sleutel(new Date()),oud=inst().jLog||[{van:'0000-00-00',aan:metJ()}];zet('instel',{jLog:oud.filter(x=>x.van<nu).concat({van:nu,aan:e.target.checked}),geenJ:!e.target.checked})};
+$('wissel').onclick=()=>{perDag=!perDag;teken()};$('mv').onclick=()=>{maandStap--;teken()};$('mn').onclick=()=>{maandStap++;teken()};
+function stap(n){spoel();dag=new Date(dag.getFullYear(),dag.getMonth(),dag.getDate()+n);teken()}
+$('vorige').onclick=()=>stap(-1);$('volgende').onclick=()=>stap(1);
+function lokaal(){
+  try{data=JSON.parse(localStorage.getItem('mijndag'))||{}}catch(e){}
+  klaar=true;$('opslag').textContent=T('Je gegevens worden alleen in deze browser bewaard.');teken();
+}
+async function start(){
+  naar('home');
+  try{if(localStorage.getItem('mijndag-lokaal'))return lokaal()}catch(e){}
+  if(!window.claude)return lokaal();
+  const db=await window.claude.use('db'),user=await window.claude.use('user');
+  if(!db||!user)return lokaal();
+  col=db.collection('data/users/'+await user.id());
+  const traag=setTimeout(()=>{$('opslag').textContent=T('Je gegevens laden niet. Controleer je verbinding en open de app opnieuw.')},10000);
+  stopDb=col.onSnapshot(s=>{
+    if(!col)return;
+    if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;
+    if(s.docs.length)uitDb=true;
+    clearTimeout(traag);
+    const nieuw={};s.docs.forEach(d=>nieuw[d.id]=Object.assign({},d.data()));
+    if(vuil)nieuw[vuil]=data[vuil];
+    data=nieuw;klaar=true;$('opslag').textContent='';teken();
+  },()=>{clearTimeout(traag);if(!uitDb){col=null;return lokaal()}$('opslag').textContent=T('Laden lukte niet. Open de app opnieuw.')});
+}
+start();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
