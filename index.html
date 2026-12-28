@@ -342,7 +342,7 @@ function teken(){
     for(let n=1;n<=new Date(j,m+1,0).getDate();n++){
       const id=sleutel(new Date(j,m,n)),s=scores(id);
       const b=el('button',s.every(x=>x===1)?'goed':s.some(x=>x===1)?'half':s.some(x=>x===-1)?'mis':'',n);
-      if(id===(kiesDag||nu))b.style.outline='3px solid var(--blauw)';b.disabled=id>nu;b.onclick=()=>{kiesDag=id===nu?null:id;naar('home')};kal.append(b)}
+      if(id===(kiesDag||nu))b.style.outline='3px solid var(--blauw)';b.disabled=id>nu;b.onclick=()=>{kiesDag=id===nu?null:id;const y=scrollY;teken();scrollTo(0,y)};kal.append(b)}
   }
   if(tab==='journal'){
     $('datum').textContent=(k===nu?('Vandaag')+', ':'')+nl(dag,{weekday:'short',day:'numeric',month:'long'});
