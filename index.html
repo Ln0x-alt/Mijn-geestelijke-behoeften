@@ -83,6 +83,7 @@ main{min-height:100vh;min-height:100lvh}
 #bericht{display:grid;margin:16px 0}#bericht>*{grid-area:1/1}#bericht>[aria-hidden]{visibility:hidden}
 .basis{font-size:1.2rem;font-weight:700;line-height:1.4}.basis cite{font-weight:400}
 dialog{max-height:88vh;overflow:auto}
+.blok .auto{width:40px;height:40px;display:grid;place-items:center;border-radius:6px;background:rgba(255,255,255,.22);color:#fff;font-size:1.1rem}.blok .auto.klaar{background:var(--ok);outline:2px solid #fff}
 dialog b{display:block;margin:14px 0 4px}dialog b:first-child{margin-top:0}
 #kleuren input[type=checkbox]{display:inline-block;width:24px;height:24px;min-height:0;margin:0;flex:none}
 #welkom p{margin:8px 0}#welkom b{font-size:1.15rem}
@@ -206,7 +207,8 @@ const inst=()=>data.instel||{};
 const metJ=(k=sleutel(new Date()))=>{const l=inst().jLog;if(!l)return !inst().geenJ;return l.filter(e=>e.van<=k).pop()?.aan??true};
 let maandStap=0,kiesDag=null;
 const tijd=c=>(inst().tijden||{})[c]||doelen.find(x=>x[0]===c)[2];
-const scores=k=>doelen.filter(x=>x[0]!=='j'||metJ(k)).map(x=>(data[k]||{})[x[0]]);
+const stand=(k,c)=>c==='j'?(String((data[k]||{}).tekst||'').trim()?1:((data[k]||{}).j===-1?-1:0)):(data[k]||{})[c];
+const scores=k=>doelen.filter(x=>x[0]!=='j'||metJ(k)).map(x=>stand(k,x[0]));
 let uitDb=false,stopDb=null;
 function naarLokaal(){if(!col)return;col=null;try{stopDb&&stopDb()}catch(e){}try{localStorage.setItem('mijndag-lokaal','1');localStorage.setItem('mijndag',JSON.stringify(data))}catch(e){}$('opslag').textContent=''}
 function bewaar(id){
@@ -266,7 +268,7 @@ function knoppen(rij,naam,nuW,uit,kies){
 const kort={d:'Tekst',g:'Gebed',b:'Bijbel',j:'Journal'};
 function lijstVan(k){
   const r=data[k]||{},extra=()=>(data[k].extra||[]).slice();
-  return doelen.map(([c,n,,kl])=>({c,n:T(n)+(c==='j'&&!metJ(k)?T(' (telt niet mee)'):''),kort:kort[c],t:(r.tijden||{})[c]||tijd(c),vast:!!(r.tijden||{})[c],k,kl,s:r[c],kies:w=>zet(k,{[c]:w})}))
+  return doelen.map(([c,n,,kl])=>({c,n:T(n)+(c==='j'&&!metJ(k)?T(' (telt niet mee)'):''),kort:kort[c],t:(r.tijden||{})[c]||tijd(c),vast:!!(r.tijden||{})[c],k,kl,s:stand(k,c),kies:w=>zet(k,{[c]:w})}))
     .concat((r.extra||[]).map((x,i)=>({i,n:x.n,kort:x.n,t:x.t,s:x.s,kl:'#66607a',
       kies:w=>{const e=extra();e[i]=Object.assign({},e[i],{s:w});zet(k,{extra:e})},
       wis:()=>{const e=extra();e.splice(i,1);zet(k,{extra:e})}})))
@@ -274,10 +276,13 @@ function lijstVan(k){
 }
 function regel(x,uit,na=()=>{}){
   const rij=el('div','blok'),s=el('span','',x.n);rij.style.setProperty('--k',x.kl);if(!x.c)s.append(el('small','',x.t||'hele dag'));rij.append(s);
-  knoppen(rij,x.n,x.s,uit,w=>{x.kies(w);na()});
+  if(x.c==='j'){const a=el('div','auto'+(x.s===1?' klaar':''),x.s===1?'✓':'');a.setAttribute('role','img');a.setAttribute('aria-label',x.s===1?'Journal geschreven':'Nog niets geschreven');rij.append(a);
+    if(x.s!==1){const n=el('button','no','✗');n.disabled=uit;n.setAttribute('aria-label','Journalling niet gelukt');n.setAttribute('aria-pressed',x.s===-1);n.onclick=()=>x.kies(x.s===-1?0:-1);rij.append(n)}}
+  else knoppen(rij,x.n,x.s,uit,w=>{x.kies(w);na()});
   if(x.wis){const weg=el('button','','🗑');weg.disabled=!klaar;weg.setAttribute('aria-label',x.n+' verwijderen');
     weg.onclick=()=>{if(weg.textContent!=='Wis?'){weg.textContent='Wis?';return}x.wis();na()};rij.append(weg)}
   if(x.c==='d'){const a=el('a','','Open de dagtekst ›');a.href='https://wol.jw.org/nl/wol/dt/r18/lp-o/'+x.k.split('-').map(Number).join('/');a.target='_blank';a.rel='noopener';s.append(a)}
+  if(x.c==='j'){const a=el('a','',x.s===1?'Bekijk je journal ›':'Schrijf in je journal ›');a.href='#';a.onclick=e=>{e.preventDefault();dag=datumVan(x.k);naar('journal');setTimeout(()=>$('journal').focus(),50)};s.append(a)}
   return rij;
 }
 function dagBlok(k){
@@ -298,7 +303,7 @@ function teken(){
     $('nuhier').replaceChildren(dagBlok(kiesDag||nu));
     const ma=new Date();ma.setDate(ma.getDate()-(ma.getDay()+6)%7);
     const dgn=[0,1,2,3,4,5,6].map(i=>sleutel(new Date(ma.getFullYear(),ma.getMonth(),ma.getDate()+i))).filter(id=>id<=nu),tw=$('terugw');
-    tw.replaceChildren(...doelen.map(([c,n])=>el('div','',T(n)+': '+dgn.filter(id=>(data[id]||{})[c]===1).length+' '+T('van')+' '+dgn.length+' '+T(dgn.length===1?'dag':'dagen'))));
+    tw.replaceChildren(...doelen.map(([c,n])=>el('div','',T(n)+': '+dgn.filter(id=>stand(id,c)===1).length+' '+T('van')+' '+dgn.length+' '+T(dgn.length===1?'dag':'dagen'))));
     dgn.forEach(id=>{const t=String((data[id]||{}).tekst||'').trim();if(t){const p=el('p');p.append(el('cite','',nl(datumVan(id),{weekday:'long'})),t);tw.append(p)}});
     const nd=new Date(new Date().getFullYear(),new Date().getMonth()+maandStap,1),j=nd.getFullYear(),m=nd.getMonth(),kal=$('kal');
     $('maand').textContent=nl(nd,{month:'long',year:'numeric'});kal.textContent='';
@@ -334,7 +339,7 @@ function terugblik(){
     const p=el('p');p.append(el('cite','',nl(datumVan(id),{weekday:'short',day:'numeric',month:'long',year:'numeric'})),String(data[id].tekst));lees.append(p)});
   if(klaar&&!lees.firstChild)lees.textContent=T('Wat je in je journal schrijft, verschijnt hier.');
 }
-$('journal').oninput=e=>{const k=sleutel(dag);data[k]=Object.assign({},data[k],{tekst:e.target.value});vuil=k;clearTimeout(timer);timer=setTimeout(spoel,1200)};
+$('journal').oninput=e=>{const k=sleutel(dag),voor=alles(k);data[k]=Object.assign({},data[k],{tekst:e.target.value});if(!voor&&alles(k))confetti();vuil=k;clearTimeout(timer);timer=setTimeout(spoel,1200)};
 $('journal').onblur=spoel;
 document.addEventListener('visibilitychange',spoel);
 $('metj').onchange=e=>{const nu=sleutel(new Date()),oud=inst().jLog||[{van:'0000-00-00',aan:metJ()}];zet('instel',{jLog:oud.filter(x=>x.van<nu).concat({van:nu,aan:e.target.checked}),geenJ:!e.target.checked})};
