@@ -1,6 +1,6 @@
 {
- "name": "Mijn dag met Jehovah",
- "short_name": "Mijn dag",
+ "name": "Mijn geestelijke routine",
+ "short_name": "Mijn routine",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
