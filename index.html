@@ -130,6 +130,13 @@ html,body{overscroll-behavior:none}
 .owitem span{display:block}.balk.mini{height:4px;margin:6px 0 2px}
 #vandaaglezen select{max-width:100%}
 #vandaaglezen p.klein a{color:var(--blauw);font-weight:600}
+.deelknop{margin:10px 0 0;font-size:.95rem}
+nav button[hidden],#metjrij[hidden]{display:none}#taakkeuze .rij,#weekkeuze .rij{min-height:42px}.tkop{display:block;font-weight:600;font-size:.9rem;margin:12px 0 2px}#metjrij{border-top:1px solid var(--line);padding-top:10px;margin-top:4px;font-size:.93rem}
+#dezeweek{margin:18px 0 6px}.weekkop{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px}.weekkop b{color:var(--blauw)}.weekkop span{color:var(--soft);font-size:.9rem}
+.weekrij{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 6px;padding:8px 12px;min-height:48px}.weekrij i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;color:#fff}.weekrij.aan i{background:var(--ok);border-color:var(--ok)}
+#weekkeuze .rij{margin:4px 0}#weekkeuze select,.verdeel select{flex:none;width:8em;min-height:42px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 8px}
+#nieuw p{margin:8px 0}#nieuw b{font-size:1.15rem}#nieuw .rij{gap:10px;margin-top:14px}#nieuwkies{background:var(--blauw);color:var(--op);border-color:var(--blauw)}
+.binnenkort{margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--line);text-align:center}.binnenkort b{color:var(--blauw)}.binnenkort p{margin:4px 0 0;font-size:.9rem;opacity:.75}
 </style>
 </head>
 <body>
@@ -140,6 +147,7 @@ html,body{overscroll-behavior:none}
 <blockquote class="basis">Houd hem voor ogen in al je wegen en hij zal je paden rechtmaken.<cite>Spreuken 3:6</cite></blockquote>
 <div id="bericht"><span aria-live="polite"></span><span aria-hidden="true">Alles gelukt! Vertel Jehovah er in je gebed over.</span><span aria-hidden="true">Een kruisje is geen mislukking. Morgen begin je opnieuw.</span></div>
 <div id="nuhier"></div>
+<div id="dezeweek" hidden></div>
 <div class="rij"><button id="mv" aria-label="Vorige maand">‹</button><h2 id="maand"></h2><button id="mn" aria-label="Volgende maand">›</button></div><div class="kal" id="kal"></div>
 </section>
 <section id="v-lezen" hidden>
@@ -152,7 +160,7 @@ html,body{overscroll-behavior:none}
 <rect x="52" y="102" width="68" height="8" rx="4" fill="#a86e38"/></svg></div>
 <p id="lampzin" class="zin"></p><p id="lampteller" class="klein"></p>
 <div class="kaart" id="vandaaglezen"></div>
-<h2 id="schemakop">Kies een leesschema</h2><div id="schemas"></div>
+<h2 id="schemakop">Kies een leesschema</h2><div id="schemas"></div><div class="binnenkort"><b>Binnenkort: persoonlijke studie</b><p>Thema’s om ideeën op te doen, vaste studies en tips.</p></div>
 </section>
 <section id="v-journal" hidden>
 <div class="rij"><button id="vorige" aria-label="Vorige dag">‹</button><b id="datum"></b><button id="volgende" aria-label="Volgende dag">›</button></div>
@@ -187,8 +195,8 @@ html,body{overscroll-behavior:none}
 </div>
 </section>
 </main>
-<dialog id="kleuren"><div class="dkop"><h2>Instellingen</h2><button id="kleurdicht" aria-label="Sluiten">✕</button></div><section class="sectie"><b>Weergave</b><div class="rij"><span>Licht of donker</span><button id="licht"></button></div><span class="klein">Kleurthema</span><div id="stalen"></div></section><section class="sectie"><b>Taken</b><label class="rij"><span>Journalling telt mee voor de kleur van de dag</span><input type="checkbox" id="metj"></label></section><section class="sectie"><b>Gegevens</b><p class="klein">Bewaar een kopie van je vinkjes en journal, zeker voordat je een nieuwe telefoon neemt.</p><div class="rij"><button id="exporteer">Back-up maken</button><button id="importeer">Terugzetten</button></div><input type="file" id="bestand" accept=".json,application/json" hidden><p class="klein" id="backupmelding"></p></section><section class="sectie"><b>Hulp</b><button id="uitleg" class="breed">Uitleg opnieuw bekijken</button></section></dialog>
-<dialog id="welkom"><b>Welkom bij Mijn dag</b><p>Vink elke dag je vier taken af met ✓ of ✗. Is alles gelukt, dan krijg je een klein feestje.</p><p>Vergeten af te vinken? Tik op een dag in de kalender op het Overzicht.</p><p>Bij Teksten vind je Bijbelteksten die je aanmoedigen, en bij Journal ook alles wat je eerder schreef.</p><p>Via ⚙ kies je je kleuren, stel je in of journalling meetelt en maak je een back-up. Je gegevens staan alleen op dit apparaat.</p><button id="welkomok">Aan de slag</button></dialog>
+<dialog id="kleuren"><div class="dkop"><h2>Instellingen</h2><button id="kleurdicht" aria-label="Sluiten">✕</button></div><section class="sectie"><b>Taken</b><p class="klein">Kies wat je wilt bijhouden. Zet je iets uit, dan blijft bewaard wat je al had ingevuld.</p><span class="tkop">Elke dag</span><div id="taakkeuze"></div><label class="rij" id="metjrij"><span>Journalling telt mee voor een groene dag</span><input type="checkbox" id="metj"></label><span class="tkop">Elke week</span><p class="klein">Kies op welke dag je dit wilt doen. Je ziet het alleen op die dag.</p><div id="weekkeuze"></div></section><section class="sectie"><b>Weergave</b><div class="rij"><span>Licht of donker</span><button id="licht"></button></div><span class="klein">Kleurthema</span><div id="stalen"></div></section><section class="sectie"><b>Gegevens</b><p class="klein">Bewaar een kopie van je vinkjes en journal, zeker voordat je een nieuwe telefoon neemt.</p><div class="rij"><button id="exporteer">Back-up maken</button><button id="importeer">Terugzetten</button></div><input type="file" id="bestand" accept=".json,application/json" hidden><p class="klein" id="backupmelding"></p></section><section class="sectie"><b>Hulp</b><button id="uitleg" class="breed">Uitleg opnieuw bekijken</button></section></dialog>
+<dialog id="nieuw"><b tabindex="-1" autofocus style="outline:0">Nieuw in Mijn dag</b><p><strong>Kies zelf je taken.</strong> Wat je niet wilt bijhouden, zet je uit.</p><p><strong>Elke week.</strong> Kies een dag voor bijvoorbeeld gezinsaanbidding.</p><p><strong>Deel je dag.</strong> Moedig een vriend aan met een berichtje.</p><div class="rij"><button id="nieuwlater">Later</button><button id="nieuwkies">Kies je taken</button></div></dialog><dialog id="welkom"><b>Welkom bij Mijn dag</b><p>Vink elke dag je taken af met ✓ of ✗. Is alles gelukt, dan krijg je een klein feestje.</p><p>Vergeten af te vinken? Tik op een dag in de kalender op het Overzicht.</p><p>Bij Teksten vind je Bijbelteksten die je aanmoedigen, en bij Journal ook alles wat je eerder schreef.</p><p>Via ⚙ kies je je kleuren, kies je welke taken je bijhoudt en maak je een back-up. Je gegevens staan alleen op dit apparaat.</p><button id="welkomok">Aan de slag</button></dialog>
 <nav></nav>
 <script>
 let ui={};try{ui=JSON.parse(localStorage.getItem('mijndag-ui'))||{}}catch(e){}
@@ -246,11 +254,15 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{pa
 pasKleur();labels();
 let data={},dag=new Date(),tab='home',klaar=false,col=null,wacht=Promise.resolve(),timer,vuil=null;
 const inst=()=>data.instel||{};
-const metJ=(k=sleutel(new Date()))=>{const l=inst().jLog;if(!l)return !inst().geenJ;return l.filter(e=>e.van<=k).pop()?.aan??true};
+const taakAan=(c,k)=>{const l=(inst().taken||{})[c];if(!l||!l.length)return true;if(!l[l.length-1].aan)return false;return k?(l.filter(e=>e.van<=k).pop()?.aan??true):true};
+const taken=()=>doelen.filter(x=>taakAan(x[0]));
+const metJ=(k=sleutel(new Date()))=>{const l=inst().jLog;if(!l)return !inst().geenJ;if(l.length&&!l[l.length-1].aan)return false;return l.filter(e=>e.van<=k).pop()?.aan??true};
 let maandStap=0,kiesDag=null;
 const tijd=c=>(inst().tijden||{})[c]||doelen.find(x=>x[0]===c)[2];
 const stand=(k,c)=>c==='j'?(String((data[k]||{}).tekst||'').trim()?1:0):(data[k]||{})[c];
-const scores=k=>doelen.filter(x=>x[0]!=='j'||metJ(k)).map(x=>stand(k,x[0]));
+const vol=s=>s.length>0&&s.every(x=>x===1);
+const teltMee=(c,k)=>taakAan(c,k)&&(c!=='j'||metJ(k));
+const scores=k=>doelen.filter(x=>teltMee(x[0],k)).map(x=>stand(k,x[0]));
 let uitDb=false,stopDb=null;
 function naarLokaal(){if(!col)return;col=null;try{stopDb&&stopDb()}catch(e){}try{localStorage.setItem('mijndag-lokaal','1');localStorage.setItem('mijndag',JSON.stringify(data))}catch(e){}$('opslag').textContent=''}
 function bewaar(id){
@@ -258,7 +270,7 @@ function bewaar(id){
   if(col){wacht=wacht.then(()=>col.doc(id).set(kopie)).then(()=>{$('opslag').textContent=''}).catch(()=>{if(!uitDb)return naarLokaal();$('opslag').textContent=('Opslaan lukte niet. Controleer je verbinding en tik nog eens.')})}
   else{try{localStorage.setItem('mijndag',JSON.stringify(data))}catch(e){$('opslag').textContent=('Opslaan lukt niet in deze weergave.')}}
 }
-const alles=k=>k!=='instel'&&scores(k).every(x=>x===1);
+const alles=k=>k!=='instel'&&vol(scores(k));
 function zet(k,w){const voor=alles(k);data[k]=Object.assign({},data[k],w);bewaar(k);teken();if(!voor&&alles(k))confetti()}
 let geluid=null;
 function tada(){
@@ -310,7 +322,7 @@ function knoppen(rij,naam,nuW,uit,kies){
 const kort={d:'Tekst',g:'Gebed',b:'Bijbel',j:'Journal'};
 function lijstVan(k){
   const r=data[k]||{},extra=()=>(data[k].extra||[]).slice();
-  return doelen.map(([c,n,,kl])=>({c,n:(n)+(c==='j'&&!metJ(k)?(' (telt niet mee)'):''),kort:kort[c],t:(r.tijden||{})[c]||tijd(c),vast:!!(r.tijden||{})[c],k,kl,s:stand(k,c),kies:w=>c==='b'?kiesB(k,w):zet(k,{[c]:w})}))
+  return taken().map(([c,n,,kl])=>({c,n:(n)+(!teltMee(c,k)?(' (telt niet mee)'):''),kort:kort[c],t:(r.tijden||{})[c]||tijd(c),vast:!!(r.tijden||{})[c],k,kl,s:stand(k,c),kies:w=>c==='b'?kiesB(k,w):zet(k,{[c]:w})}))
     .concat((r.extra||[]).map((x,i)=>({i,n:x.n,kort:x.n,t:x.t,s:x.s,kl:'#66607a',
       kies:w=>{const e=extra();e[i]=Object.assign({},e[i],{s:w});zet(k,{extra:e})},
       wis:()=>{const e=extra();e.splice(i,1);zet(k,{extra:e})}})))
@@ -327,29 +339,56 @@ function regel(x,uit,na=()=>{}){
   if(x.c==='j'){const a=el('a','',x.s===1?'Bekijk je journal ›':'Schrijf in je journal ›');a.href='#';a.onclick=e=>{e.preventDefault();dag=datumVan(x.k);naar('journal');setTimeout(()=>$('journal').focus(),50)};s.append(a)}
   return rij;
 }
+const ROAST=["De mier uit Spreuken 6 is trots op me. En op jou? 🐜", "Moet er eerst een ezelin tegen je praten, net als bij Bileam? 😄", "Noach bouwde een hele ark. Jij hoeft alleen een app te openen 🚢", "Jona ging eerst de verkeerde kant op. Jij toch niet? 🐟", "Methusalah had 969 jaar de tijd. Jij hebt tot middernacht ⏳", "Petrus stapte zo uit de boot. Jij hoeft alleen van de bank af 🛋️", "Zacheüs klom in een boom. Jij hoeft alleen je telefoon te pakken 🌳", "Martha had het ook druk. Doe eens een Maria'tje 😉", "Eutychus viel in slaap bij Paulus. Jij bent toch nog wel wakker? 😴", "Gideon vroeg om een teken. Dit is het jouwe 🐑", "Samuël werd midden in de nacht geroepen. Ik stuur gewoon een appje 📱", "Een deur draait op zijn scharnieren. En jij in je bed? (Spreuken 26:14) 🚪", "Voor alles is er een tijd, zegt Prediker. Nu bijvoorbeeld ⏰", "David had maar één steen nodig. Jij maar één tik om te beginnen 🎯", "De Israëlieten deden er 40 jaar over. Jou lukt het vandaag nog 🏜️", "Elia rende sneller dan een strijdwagen. Jij mag er gewoon bij blijven zitten 🏃", "Ik ben klaar. Jij bent nog aan het scrollen, toch? 👀", "Alles af. Zal ik je even wakker bellen? 📞", "Ik heb mijn confetti al gehad. Die van jou ligt nog klaar 🎉", "Jouw app voelt zich een beetje alleen vandaag 👋"];
+function plaag(){let i;do i=Math.floor(Math.random()*ROAST.length);while(i===ui.plaag&&ROAST.length>1);ui.plaag=i;bewaarUi();return ROAST[i]}
+function deelTekst(k){const s=scores(k),ok=s.filter(x=>x===1).length,r=data[k]||{},di=deelInfo(r.deel);
+  const t=[(vol(s)?'✓ Vandaag alles gelukt ('+ok+' van de '+s.length+')':ok?'✓ Vandaag '+ok+' van de '+s.length+' gelukt':'💪 Vandaag ga ik er weer voor')];
+  if(r.b===1&&taakAan('b'))t.push('📖 '+(di&&di.label?'Gelezen: '+di.label:'In de Bijbel gelezen'));
+  if(vol(s))t.push('',plaag());return t.join('\n')}
+async function deelDag(k){const tekst=deelTekst(k);
+  if(navigator.share){try{await navigator.share({text:tekst});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const a=el('a');a.href='https://wa.me/?text='+encodeURIComponent(tekst);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}
 function dagBlok(k){
   const nu=sleutel(new Date()),d=datumVan(k),uit=!klaar||k>nu;
   const vak=el('div','dag'+(k===nu?' nu':'')),links=el('div','links',nl(d,{weekday:'short'})),items=el('div','items');
   vak.id='d'+k;links.append(el('b','',d.getDate()));
   lijstVan(k).filter(x=>x.c).forEach(x=>items.append(regel(x,uit)));
+  {const dl=el('button','linkknop deelknop','Deel je dag ›');if(k===nu)dl.onclick=()=>deelDag(k);else{dl.style.visibility='hidden';dl.disabled=true}items.append(dl)}
   vak.append(links,items);return vak;
+}
+const weekTaken=[['ld','Leven-en-dienenvergadering voorbereiden',1],['ga','Gezinsaanbidding',3],['ws','Wachttoren-studie voorbereiden',4]];
+const DAGEN=['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag'];
+const weekDag=c=>{const x=(inst().weekTaken||{})[c];return x===true?weekTaken.find(t=>t[0]===c)[2]:typeof x==='number'?x:-1};
+const maandagVan=k=>{const d=datumVan(k);return sleutel(plus(d,-((d.getDay()+6)%7)))};
+function tekenWeek(k){
+  const v=$('dezeweek'),m=maandagVan(k),nu=sleutel(new Date()),wd=(datumVan(k).getDay()+6)%7,W=(inst().week||{})[m]||{};
+  const L=weekTaken.filter(([c])=>weekDag(c)===wd);
+  v.hidden=!L.length;v.textContent='';if(!L.length)return;
+  const kop=el('div','weekkop');kop.append(el('b','',k===nu?'Vandaag ook':'Deze dag ook'));v.append(kop);
+  L.forEach(([c,naam])=>{const b=el('button','weekrij'+(W[c]?' aan':''));b.append(el('span','',naam),el('i','',W[c]?'✓':''));b.disabled=!klaar||k>nu;b.setAttribute('aria-pressed',!!W[c]);
+    b.onclick=()=>{const A=Object.assign({},inst().week),w=Object.assign({},A[m]);if(w[c])delete w[c];else w[c]=k;A[m]=w;zet('instel',{week:A})};v.append(b)});
 }
 function teken(){
   const nu=sleutel(new Date()),k=sleutel(dag);
   $('kop').textContent='Mijn dag';
-  $('metj').checked=metJ();$('metj').disabled=!klaar;
+  $('metj').checked=metJ();$('metj').disabled=!klaar;$('metjrij').hidden=!taakAan('j');
+  {const T=taken(),v=$('taakkeuze');if(v.children.length!==doelen.length)v.replaceChildren(...doelen.map(([c,n])=>{const l=el('label','rij'),i=el('input');i.type='checkbox';i.dataset.c=c;i.onchange=()=>kiesTaak(c,i.checked);l.append(el('span','',n),i);return l}));
+    v.querySelectorAll('input').forEach(i=>{i.checked=taakAan(i.dataset.c);i.disabled=!klaar||(i.checked&&T.length===1)});
+    const w=$('weekkeuze');if(!w.children.length)w.replaceChildren(...weekTaken.map(([c,n])=>{const l=el('label','rij'),i=el('select');i.dataset.c=c;['uit',...DAGEN].forEach((d,x)=>{const o=el('option','',d[0].toUpperCase()+d.slice(1));o.value=x-1;i.append(o)});i.onchange=()=>zet('instel',{weekTaken:Object.assign({},inst().weekTaken,{[c]:Number(i.value)})});l.append(el('span','',n),i);return l}));
+    w.querySelectorAll('select').forEach(i=>{i.value=weekDag(i.dataset.c);i.disabled=!klaar});
+    document.querySelectorAll('nav button').forEach(b=>{b.hidden=!tabAan(b.dataset.t)});if(!tabAan(tab))return naar('home')}
   if(tab==='home'){
     const v=scores(nu),ok=v.filter(x=>x===1).length;
-    $('bericht').firstChild.textContent=!klaar?'':ok===v.length?'Alles gelukt! Vertel Jehovah er in je gebed over.':v.some(x=>x===-1)?'Een kruisje is geen mislukking. Morgen begin je opnieuw.':ok+' '+('van de')+' '+v.length+' '+('gelukt vandaag. Elke stap telt.');
-    $('nuhier').replaceChildren(dagBlok(kiesDag||nu));
+    $('bericht').firstChild.textContent=!klaar?'':vol(v)?'Alles gelukt! Vertel Jehovah er in je gebed over.':v.some(x=>x===-1)?'Een kruisje is geen mislukking. Morgen begin je opnieuw.':ok+' '+('van de')+' '+v.length+' '+('gelukt vandaag. Elke stap telt.');
+    $('nuhier').replaceChildren(dagBlok(kiesDag||nu));tekenWeek(kiesDag||nu);
     const nd=new Date(new Date().getFullYear(),new Date().getMonth()+maandStap,1),j=nd.getFullYear(),m=nd.getMonth(),kal=$('kal');
     $('maand').textContent=nl(nd,{month:'long',year:'numeric'});kal.textContent='';
     ['ma','di','wo','do','vr','za','zo'].forEach(n=>kal.append(el('small','',n)));
     for(let i=(new Date(j,m,1).getDay()+6)%7;i>0;i--)kal.append(el('span'));
     for(let n=1;n<=new Date(j,m+1,0).getDate();n++){
       const id=sleutel(new Date(j,m,n)),s=scores(id);
-      const b=el('button',s.every(x=>x===1)?'goed':s.some(x=>x===1)?'half':s.some(x=>x===-1)?'mis':'',n);
-      b.dataset.id=id;if(id===(kiesDag||nu))b.style.outline='3px solid var(--blauw)';b.disabled=id>nu;b.onclick=e=>{e.preventDefault();kiesDag=id===nu?null:id;const k=kiesDag||nu;[...kal.children].forEach(x=>{if(x.dataset.id)x.style.outline=x.dataset.id===k?'3px solid var(--blauw)':''});$('nuhier').replaceChildren(dagBlok(k))};kal.append(b)}
+      const b=el('button',vol(s)?'goed':s.some(x=>x===1)?'half':s.some(x=>x===-1)?'mis':'',n);
+      b.dataset.id=id;if(id===(kiesDag||nu))b.style.outline='3px solid var(--blauw)';b.disabled=id>nu;b.onclick=e=>{e.preventDefault();kiesDag=id===nu?null:id;const k=kiesDag||nu,y0=kal.getBoundingClientRect().top;[...kal.children].forEach(x=>{if(x.dataset.id)x.style.outline=x.dataset.id===k?'3px solid var(--blauw)':''});$('nuhier').replaceChildren(dagBlok(k));tekenWeek(k);scrollBy(0,kal.getBoundingClientRect().top-y0)};kal.append(b)}
   }
   if(tab==='journal'){
     $('datum').textContent=(k===nu?('Vandaag')+', ':'')+nl(dag,{weekday:'short',day:'numeric',month:'long'});
@@ -359,6 +398,8 @@ function teken(){
   }
   if(tab==='lezen')tekenLezen();
 }
+const tabAan=t=>t==='lezen'?taakAan('b'):t==='journal'?taakAan('j'):true;
+function kiesTaak(c,aan){spoel();const nu=sleutel(new Date()),T=inst().taken||{},oud=T[c]&&T[c].length?T[c]:[{van:'0000-00-00',aan:true}];zet('instel',{taken:Object.assign({},T,{[c]:oud.filter(x=>x.van<nu).concat({van:nu,aan})})})}
 function naar(t,k){
   spoel();tab=t;
   ['home','lezen','journal','teksten'].forEach(n=>$('v-'+n).hidden=n!==t);
@@ -366,7 +407,7 @@ function naar(t,k){
   $('vandaag').hidden=t==='teksten';teken();
   scrollTo(0,0);
 }
-[['home','Overzicht'],['lezen','Lezen'],['journal','Journal'],['teksten','Teksten']].forEach(([t,n])=>{const b=el('button','',n);b.dataset.t=t;b.onclick=()=>naar(t);document.querySelector('nav').append(b)});
+[['home','Overzicht'],['lezen','Lezen'],['journal','Journal'],['teksten','Teksten']].forEach(([t,n])=>{const b=el('button','',n);b.dataset.t=t;b.onclick=()=>{if(t==='journal'&&tab!=='journal'){spoel();dag=kiesDag?datumVan(kiesDag):new Date()}naar(t)};document.querySelector('nav').append(b)});
 $('vandaag').onclick=()=>{spoel();dag=new Date();kiesDag=null;naar(tab)};
 function spoel(){clearTimeout(timer);if(vuil){const id=vuil;vuil=null;bewaar(id);if(tab==='journal')terugblik()}}
 function terugblik(){
@@ -377,7 +418,9 @@ function terugblik(){
 }
 $('journal').oninput=e=>{const k=sleutel(dag),voor=alles(k);data[k]=Object.assign({},data[k],{tekst:e.target.value});if(!voor&&alles(k))confetti();vuil=k;clearTimeout(timer);timer=setTimeout(spoel,1200)};
 $('journal').onblur=spoel;
-document.addEventListener('visibilitychange',spoel);
+let vandaagK=sleutel(new Date());
+function nieuweDag(){const nu=sleutel(new Date());if(nu===vandaagK||document.hidden||document.activeElement===$('journal'))return;vandaagK=nu;spoel();dag=new Date();kiesDag=null;maandStap=0;teken()}
+document.addEventListener('visibilitychange',()=>{spoel();nieuweDag()});addEventListener('pageshow',nieuweDag);addEventListener('focus',nieuweDag);setInterval(nieuweDag,30000);
 $('metj').onchange=e=>{const nu=sleutel(new Date()),oud=inst().jLog||[{van:'0000-00-00',aan:metJ()}];zet('instel',{jLog:oud.filter(x=>x.van<nu).concat({van:nu,aan:e.target.checked}),geenJ:!e.target.checked})};
 $('mv').onclick=()=>{maandStap--;teken()};$('mn').onclick=()=>{maandStap++;teken()};
 function stap(n){spoel();dag=new Date(dag.getFullYear(),dag.getMonth(),dag.getDate()+n);teken()}
@@ -388,11 +431,12 @@ $('exporteer').onclick=async()=>{spoel();const txt=JSON.stringify({app:'mijn-dag
   if(dl){try{await dl.save({filename:fn,data:txt});$('backupmelding').textContent='Back-up gemaakt. Bewaar het bestand op een veilige plek, bijvoorbeeld in Bestanden of je mail.'}catch(e){$('backupmelding').textContent='De back-up is niet opgeslagen. Probeer het nog eens.'}return}
   const blob=new Blob([txt],{type:'application/json'});const a=el('a');a.href=URL.createObjectURL(blob);a.download='mijn-dag-backup-'+sleutel(new Date())+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);$('backupmelding').textContent='Back-up gemaakt. Bewaar het bestand op een veilige plek, bijvoorbeeld in Bestanden of je mail.'};
 let terugKlaar=null;
-$('importeer').onclick=()=>{if(!terugKlaar)return $('bestand').click();const d=terugKlaar;terugKlaar=null;$('importeer').textContent='Terugzetten';Object.keys(d).forEach(k=>{data[k]=d[k];bewaar(k)});teken();$('backupmelding').textContent='Je back-up is teruggezet.'};
+$('importeer').onclick=()=>{if(!terugKlaar)return $('bestand').click();const d=terugKlaar;terugKlaar=null;$('importeer').textContent='Terugzetten';Object.keys(d).forEach(k=>{data[k]=k==='instel'?Object.assign({},data[k],d[k]):d[k];bewaar(k)});teken();$('backupmelding').textContent='Je back-up is teruggezet.'};
 $('bestand').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j||j.app!=='mijn-dag'||!j.data||typeof j.data!=='object')throw 0;const d={};Object.keys(j.data).filter(k=>backupKey.test(k)&&j.data[k]&&typeof j.data[k]==='object').forEach(k=>d[k]=j.data[k]);terugKlaar=d;$('importeer').textContent='Zeker weten?';$('backupmelding').textContent='Deze back-up bevat '+((n=>n+(n===1?' dag':' dagen'))(Object.keys(d).filter(k=>k!=='instel').length))+'. Tik op ‘Zeker weten?’ om hem terug te zetten. Dagen uit de back-up vervangen wat er nu staat.'}catch(x){terugKlaar=null;$('importeer').textContent='Terugzetten';$('backupmelding').textContent='Dit bestand is geen back-up van Mijn dag.'}};
 $('uitleg').onclick=()=>{$('kleuren').close();$('welkom').showModal()};
-$('welkomok').onclick=()=>{ui.welkom=1;bewaarUi();$('welkom').close()};
-if(!ui.welkom)try{$('welkom').showModal()}catch(e){}
+const nieuwGezien=()=>{ui.nieuw=1;bewaarUi();$('nieuw').close()};$('nieuwlater').onclick=nieuwGezien;$('nieuwkies').onclick=()=>{nieuwGezien();$('kleuren').showModal()};$('nieuw').addEventListener('close',()=>{ui.nieuw=1;bewaarUi()});
+$('welkomok').onclick=()=>{ui.nieuw=1;ui.welkom=1;bewaarUi();$('welkom').close()};
+try{if(!ui.welkom)$('welkom').showModal();else if(!ui.nieuw)$('nieuw').showModal()}catch(e){}
 const BOEKEN=['Genesis','Exodus','Leviticus','Numeri','Deuteronomium','Jozua','Rechters','Ruth','1 Samuël','2 Samuël','1 Koningen','2 Koningen','1 Kronieken','2 Kronieken','Ezra','Nehemia','Esther','Job','Psalmen','Spreuken','Prediker','Hooglied','Jesaja','Jeremia','Klaagliederen','Ezechiël','Daniël','Hosea','Joël','Amos','Obadja','Jona','Micha','Nahum','Habakuk','Sefanja','Haggai','Zacharia','Maleachi','Mattheüs','Markus','Lukas','Johannes','Handelingen','Romeinen','1 Korinthiërs','2 Korinthiërs','Galaten','Efeziërs','Filippenzen','Kolossenzen','1 Thessalonicenzen','2 Thessalonicenzen','1 Timotheüs','2 Timotheüs','Titus','Filemon','Hebreeën','Jakobus','1 Petrus','2 Petrus','1 Johannes','2 Johannes','3 Johannes','Judas','Openbaring'];
 const HFST=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
 const reeks=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
@@ -415,16 +459,17 @@ const AVM={'2027-03-16':['Johannes 11:55–12:1','43011055'],'2027-03-17':['Matt
 const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const bLink=(b,c,v)=>'https://www.jw.org/finder?srcid=jwlshare&wtlocale=O&prefer=lang&bible='+String(b).padStart(2,'0')+String(c).padStart(3,'0')+String(v).padStart(3,'0')+'&pub=nwtsty';
 const avLink=k=>'https://www.jw.org/finder?srcid=jwlshare&wtlocale=O&prefer=lang&bible='+AVM[k][1]+'&pub=nwtsty';
+const vdag=()=>{const x=(inst().lees||{}).vdag;return typeof x==='number'?x:2};
 function vergDeel(k,verdeel,vooruit){const d=plus(datumVan(k),vooruit?7:0);
-  for(const [m,a,b,bk=26] of VERG.w){const M=datumVan(m),st=plus(M,-5);if(d<st||d>plus(M,1))continue;
-    const wo=plus(M,2),dag=Math.round((d-st)/864e5),dk=sleutel(d);
+  for(const [m,a,b,bk=26] of VERG.w){const M=datumVan(m),st=plus(M,vdag()-7);if(d<st||d>plus(M,vdag()-1))continue;
+    const wo=plus(M,vdag()),dag=Math.round((d-st)/864e5),dk=sleutel(d);
     if(!a)return AVM[dk]?{avondmaal:1,label:'Avondmaal: '+AVM[dk][0],heel:'Bijbelleesschema Avondmaal',link:avLink(dk),wo,dag,m}:{avondmaal:1,wo,dag,m};
     const nm=BOEKEN[bk-1],heel=nm+' '+(a===b?a:a+'–'+b),L=[];for(let c=a;c<=b;c++)for(let v=1;v<=VERG.vz[bk+':'+c];v++)L.push([c,v]);
     if(!verdeel)return {label:heel,heel,link:bLink(bk,a,1),wo,dag,m};
     const s=L[Math.floor(L.length*dag/7)],e=L[Math.floor(L.length*(dag+1)/7)-1];
     return {label:nm+' '+s[0]+':'+s[1]+'–'+(e[0]!==s[0]?e[0]+':':'')+e[1],heel,link:bLink(bk,s[0],s[1]),wo,dag,m}}
   return {geen:1}}
-const vergTot=()=>nl(plus(datumVan(VERG.w[VERG.w.length-1][0]),2),{day:'numeric',month:'long'});
+const vergTot=()=>nl(plus(datumVan(VERG.w[VERG.w.length-1][0]),vdag()),{day:'numeric',month:'long'});
 function tekenVerg(v,vk,r,L,isNu,dnaam){
   const vd=L.verdeel!==false,di=deelInfo(r.deel),gedaan=!!(di&&di.s==='vergadering'),x=vergDeel(vk,vd,!!L.vooruit),rij=el('div','rij'),a=el('a','jwknop','Open in JW Library ›');
   a.target='_blank';a.rel='noopener';v.append(el('small','','Voor de vergadering'));
@@ -432,7 +477,7 @@ function tekenVerg(v,vk,r,L,isNu,dnaam){
     v.append(el('b','',gedaan?(isNu?'Vandaag gelezen: ':'Gelezen: ')+di.label:(isNu?'Vandaag: ':'Op '+dnaam+': ')+x.label));
     if(!L.vooruit&&(L.vgv||{})[x.m])v.append(el('p','af','👍 Deze week heb je al vooruit gelezen. Je kunt het nog eens lezen, of gewoon op Gelezen tikken.'));
     if(x.avondmaal)v.append(el('p','klein','Bijbelleesschema voor het Avondmaal · '+nl(datumVan(vk),{weekday:'long',day:'numeric',month:'long'})));
-    else v.append(el('p','klein','Voor woensdag '+nl(x.wo,{day:'numeric',month:'long'})+(vd?' · dag '+(x.dag+1)+' van 7 van '+x.heel:'')));
+    else v.append(el('p','klein','Voor '+nl(x.wo,{weekday:'long',day:'numeric',month:'long'})+(vd?' · dag '+(x.dag+1)+' van 7 van '+x.heel:'')));
     a.href=gedaan?di.link:x.link;rij.append(a,knopGelezen(gedaan,'Gelezen',()=>gedaan?kiesB(vk,0):leesKlaar(vk)));v.append(rij);
     if(!x.avondmaal&&AVM[vk]){const p2=el('p','klein'),a2=el('a','',AVM[vk][0]+' ›');a2.href=avLink(vk);a2.target='_blank';a2.rel='noopener';p2.append('Ook voor het Avondmaal vandaag: ',a2);v.append(p2)}
     if(vd&&!x.avondmaal){const bar=el('div','balk'),fill=el('i');fill.style.width=(100*(x.dag+(gedaan?1:0))/7)+'%';bar.append(fill);v.append(bar)}
@@ -445,7 +490,8 @@ function tekenVerg(v,vk,r,L,isNu,dnaam){
   lab.append(el('span','','Verdeel het weekgedeelte over 7 dagen'),cb);
   const lab2=el('label','rij verdeel'),cb2=el('input');cb2.type='checkbox';cb2.checked=!!L.vooruit;cb2.disabled=!klaar;
   cb2.onchange=()=>zet('instel',{lees:Object.assign({},L,{vooruit:cb2.checked})});
-  lab2.append(el('span','','Een week vooruit lezen (handig als je een aandeel hebt)'),cb2);if(!gedaan)v.append(lab,lab2);
+  lab2.append(el('span','','Een week vooruit lezen (handig als je een aandeel hebt)'),cb2);const lab3=el('label','rij verdeel'),sd=el('select');DAGEN.slice(0,5).forEach((d,i)=>{const o=el('option','',d[0].toUpperCase()+d.slice(1));o.value=i;sd.append(o)});sd.value=vdag();sd.disabled=!klaar;
+  sd.onchange=()=>zet('instel',{lees:Object.assign({},inst().lees,{vdag:Number(sd.value)})});lab3.append(el('span','','Mijn doordeweekse vergadering is op'),sd);if(!gedaan)v.append(lab,lab2,lab3);
 }
 const OW=[['Beroemde mensen en verhalen',[['Noach en de vloed','Genesis 6:9–9:19',[[1,6,9,22],[1,7,1,24],[1,8,1,22],[1,9,1,19]]],['Mozes bij de Rode Zee','Exodus 13:17–14:31',[[2,13,17,22],[2,14,1,31]]],['Ruth en Naomi','Ruth 1–4',[[8,1,1,22],[8,2,1,23],[8,3,1,18],[8,4,1,22]]],['David en Goliath','1 Samuël 17',[[9,17,1,58]]],['Abigaïl','1 Samuël 25:2-35',[[9,25,2,35]]],['Daniël in de leeuwenkuil','Daniël 6',[[27,6,1,28]]],['Elisabeth en Maria','Lukas 1–2',[[42,1,1,80],[42,2,1,52]]]]],
  ['Adviezen voor het dagelijks leven',[['Gezin','Efeziërs 5:28, 29, 33; 6:1-4',[[49,5,28,29],[49,5,33,33],[49,6,1,4]]],['Vriendschappen','Spreuken 13:20; 17:17; 27:17',[[20,13,20,20],[20,17,17,17],[20,27,17,17]]],['Gebed','Psalm 55:22; 62:8; 1 Johannes 5:14',[[19,55,22,22],[19,62,8,8],[62,5,14,14]]],['Bergrede','Mattheüs 5–7',[[40,5,1,48],[40,6,1,34],[40,7,1,29]]],['Werk','Spreuken 14:23; Prediker 3:12, 13; 4:6',[[20,14,23,23],[21,3,12,13],[21,4,6,6]]]]],
@@ -510,8 +556,9 @@ function tekst(id,h0,v0,e,vt){const H=hfd(id),[b0,c0]=H[h0],[b1,c1]=H[e],n0=BOEK
   return n0+' '+c0+(v0>1?':'+v0:'')+' – '+(b1===b0?'':n1+' ')+c1+(vt?':'+vt:'')}
 const linkVan=(id,h,v)=>{const [b,c]=hfd(id)[h];return 'https://www.jw.org/finder?srcid=jwlshare&wtlocale=O&prefer=lang&bible='+String(b).padStart(2,'0')+String(c).padStart(3,'0')+String(v||1).padStart(3,'0')+'&pub=nwtsty'};
 function deelInfo(d){if(!d)return null;if(d.label)return d;const H=hfd(d.s),P=perVan(d.s),h0=(d.i||0)*P;if(h0>=H.length)return null;const e=Math.min(h0+P,H.length)-1;return {s:d.s,label:tekst(d.s,h0,1,e),link:linkVan(d.s,h0,1)}}
+const laterGelezen=(k,id)=>id!=='vergadering'&&Object.keys(data).some(x=>x>k&&data[x]&&data[x].deel&&data[x].deel.s===id);
 function deelVoor(k){const r=data[k]||{},di=deelInfo(r.deel);if(di)return {klaar:1,label:di.label,link:di.link};
-  const L=inst().lees||{};if(k!==(kiesDag||sleutel(new Date()))||!L.id)return null;if(L.id==='vergadering'){const x=vergDeel(k,L.verdeel!==false,!!L.vooruit);return x.label?{klaar:0,label:x.label,link:x.link}:null}if(L.id==='onderwerpen'){const d=owDeel(L);return d?{klaar:0,label:d.label,link:d.link}:null}const d=doelVan(L.id,plekVan(L,L.id));return d?{klaar:0,label:tekst(L.id,d.h0,d.v0,d.e),link:linkVan(L.id,d.h0,d.v0)}:null}
+  const L=inst().lees||{};if(k!==(kiesDag||sleutel(new Date()))||!L.id||laterGelezen(k,L.id))return null;if(L.id==='vergadering'){const x=vergDeel(k,L.verdeel!==false,!!L.vooruit);return x.label?{klaar:0,label:x.label,link:x.link}:null}if(L.id==='onderwerpen'){const d=owDeel(L);return d?{klaar:0,label:d.label,link:d.link}:null}const d=doelVan(L.id,plekVan(L,L.id));return d?{klaar:0,label:tekst(L.id,d.h0,d.v0,d.e),link:linkVan(L.id,d.h0,d.v0)}:null}
 function zetPlek(id,p){const L=inst().lees||{};data.instel=Object.assign({},data.instel,{lees:Object.assign({},L,{plek:Object.assign({},L.plek,{[id]:p})})});bewaar('instel')}
 function leesKlaar(k,ht,vt){const L=inst().lees||{},id=L.id,r=data[k]||{},voor=alles(k);if(!id)return zet(k,{b:1});
   if(id==='onderwerpen')return owKlaar(k);
@@ -520,7 +567,7 @@ function leesKlaar(k,ht,vt){const L=inst().lees||{},id=L.id,r=data[k]||{},voor=a
   let na,label;if(ht==null){na={h:d.e+1,v:1};label=tekst(id,d.h0,d.v0,d.e)}else{na=vt?{h:ht,v:vt+1}:{h:ht+1,v:1};label=tekst(id,d.h0,d.v0,ht,vt)}
   zetPlek(id,na);zet(k,{b:1,deel:{s:id,label,link:linkVan(id,d.h0,d.v0),van:{h:d.h0,v:d.v0},na}});if(na.h>=hfd(id).length&&!(!voor&&alles(k)))confetti()}
 function kiesB(k,w){const r=data[k]||{},L=inst().lees||{};
-  if(w===1&&L.id&&!r.deel&&k===(kiesDag||sleutel(new Date())))return leesKlaar(k);
+  if(w===1&&L.id&&!r.deel&&k===(kiesDag||sleutel(new Date()))&&!laterGelezen(k,L.id))return leesKlaar(k);
   if(w!==1&&r.deel){const d=r.deel;if(d.s==='onderwerpen')owTerug(d);if(d.van&&d.na){const nu=plekVan(L,d.s);if(nu.h===d.na.h&&nu.v===d.na.v)zetPlek(d.s,d.van)}
     else if(d.i!=null){const P=Object.assign({},L.pos);if(P[d.s]===d.i+1){P[d.s]=d.i;data.instel=Object.assign({},data.instel,{lees:Object.assign({},L,{pos:P})});bewaar('instel')}}
     const n=Object.assign({},r,{b:w});delete n.deel;data[k]=n;bewaar(k);return teken()}
@@ -577,7 +624,7 @@ function tekenLezen(){
     b.append(el('b','','Begin met Bijbellezen'),el('small','','Onderwerpen uit Voor eeuwig gelukkig!: bekende verhalen, adviezen, troost en hoop. Je kiest zelf wat je leest.'),el('span','',OWL.length+' onderwerpen'+(n>=OWL.length?' · ✓ helemaal gelezen':n?' · '+n+' gelezen':'')+(L.id==='onderwerpen'?' · gekozen':'')));
     lijst.append(b);b.onclick=()=>{schemaOpen=false;if(L.id!=='onderwerpen')zet('instel',{lees:Object.assign({},L,{id:'onderwerpen',geen:false})});else tekenLezen();scrollTo({top:0,behavior:'smooth'})}}
   {const b=el('button','schema');b.setAttribute('aria-pressed',L.id==='vergadering');b.disabled=!klaar;
-    b.append(el('b','','Voor de vergadering'),el('small','','Het weekgedeelte uit het werkboek Leven en dienen. Je leest van woensdag tot en met dinsdag voor de volgende vergadering.'),el('span','','rooster tot en met '+vergTot()+(L.id==='vergadering'?' · gekozen':'')));
+    b.append(el('b','','Voor de vergadering'),el('small','','Het weekgedeelte uit het werkboek Leven en dienen. Je leest elke dag een stukje, tot en met de dag voor je vergadering.'),el('span','','rooster tot en met '+vergTot()+(L.id==='vergadering'?' · gekozen':'')));
     lijst.append(b);b.onclick=()=>{schemaOpen=false;if(L.id!=='vergadering')zet('instel',{lees:Object.assign({},L,{id:'vergadering',geen:false})});else tekenLezen();scrollTo({top:0,behavior:'smooth'})}}
   SCHEMAS.forEach(s=>{const H=hfd(s.id),p=plekVan(L,s.id),pc=Math.floor(100*Math.min(1,(p.h+(p.v>1?.5:0))/H.length)),b=el('button','schema');b.setAttribute('aria-pressed',L.id===s.id);
     b.append(el('b','',s.naam),el('small','',s.zin),el('span','',delen(s.id).length+' dagen'+(pc>=100?' · ✓ helemaal gelezen':pc?' · '+pc+'% gelezen':'')+(L.id===s.id?' · gekozen':'')));b.disabled=!klaar;
