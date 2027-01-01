@@ -632,7 +632,7 @@ const linkVan=(id,h,v)=>bLink(...hfd(id)[h],v||1);
 function deelInfo(d){if(!d)return null;if(d.label)return d;const H=hfd(d.s),P=perVan(d.s),h0=(d.i||0)*P;if(h0>=H.length)return null;const e=Math.min(h0+P,H.length)-1;return {s:d.s,label:tekst(d.s,h0,1,e),link:linkVan(d.s,h0,1)}}
 const laterGelezen=(k,id)=>id!=='vergadering'&&Object.keys(data).some(x=>x>k&&data[x]&&data[x].deel&&data[x].deel.s===id);
 function deelVoor(k){const r=data[k]||{},di=deelInfo(r.deel);if(di)return {klaar:1,label:di.label,link:di.link};
-  const L=inst().lees||{};if(k!==(kiesDag||sleutel(new Date()))||!L.id||laterGelezen(k,L.id))return null;if(L.id==='eigen'){const d=egDeel(L);return d?{klaar:0,label:d.label,link:d.link}:null}if(L.id==='vergadering'){const x=vergDeel(k,L.verdeel!==false,!!L.vooruit);return x.label?{klaar:0,label:x.label,link:x.link}:null}if(L.id==='onderwerpen'){const d=owDeel(L);return d?{klaar:0,label:d.label,link:d.link}:null}const d=doelVan(L.id,plekVan(L,L.id));return d?{klaar:0,label:tekst(L.id,d.h0,d.v0,d.e),link:linkVan(L.id,d.h0,d.v0)}:null}
+  const L=inst().lees||{};if(k!==(kiesDag||sleutel(new Date()))||!L.id||laterGelezen(k,L.id))return null;if(L.id==='eigen'){const d=egPortie(k);return d?{klaar:0,label:d.label,link:d.link}:null}if(L.id==='vergadering'){const x=vergDeel(k,L.verdeel!==false,!!L.vooruit);return x.label?{klaar:0,label:x.label,link:x.link}:null}if(L.id==='onderwerpen'){const d=owDeel(L);return d?{klaar:0,label:d.label,link:d.link}:null}const d=doelVan(L.id,plekVan(L,L.id));return d?{klaar:0,label:tekst(L.id,d.h0,d.v0,d.e),link:linkVan(L.id,d.h0,d.v0)}:null}
 function zetPlek(id,p){const L=inst().lees||{};data.instel=Object.assign({},data.instel,{lees:Object.assign({},L,{plek:Object.assign({},L.plek,{[id]:p})})});bewaar('instel')}
 function leesKlaar(k,ht,vt){const L=inst().lees||{},id=L.id,r=data[k]||{},voor=alles(k);if(!id)return zet(k,{b:1});
   if(id==='onderwerpen')return owKlaar(k);
@@ -722,18 +722,26 @@ function ntLijst(){const v=$('ntlijst');v.textContent='';let A=ntAlle();
     if(n.z){const b=el('button',n.z===2?'ntklaar':'ntopen','Uitgezocht');b.setAttribute('aria-pressed',n.z===2);b.onclick=()=>{ntZet(n.k,data[n.k].nt.map(x=>x.i===n.i?Object.assign({},x,{z:x.z===2?1:2}):x));tekenNt()};r.append(b)}else r.append(el('span'));
     const e=el('button','linkknop','Bewerken');e.onclick=()=>{ntOpen(n,{k:n.k,i:n.i});ntConcept();$('ntform').scrollIntoView()};r.append(e);c.append(r);v.append(c)})}
 // ── De hele Bijbel op jouw manier: zelf kiezen welk Bijbelboek, per boek onthouden hoever je bent
-// lees.eg = {nu: boek, p:{boek:{c,v}} (eerstvolgende hoofdstuk en vers), o: stand van voor een handmatig vinkje, tot: einddatum}
+// lees.eg = {nu: boek, p:{boek:{c,v}} (eerstvolgende hoofdstuk en vers), o: stand van voor een handmatig vinkje, tot: einddatum, pd: hoofdstukken per dag als er geen einddatum is}
 const EGN=HFST.reduce((a,x)=>a+x,0),egVan=L=>L.eg||{},egP=(E,b)=>(E.p||{})[b]||{c:1,v:1},egAf=(E,b)=>egP(E,b).c>HFST[b-1],egTot=E=>HFST.reduce((a,_,i)=>a+egP(E,i+1).c-1,0);
 const hIdx=(b,c)=>HFST.slice(0,b-1).reduce((a,x)=>a+x,0)+c-1;
 function egBewaar(E){data.instel=Object.assign({},data.instel,{lees:Object.assign({},inst().lees,{eg:E})});bewaar('instel')}
 const egTekst=(b,s,c,v)=>tekst('vrij',hIdx(b,s.c),s.v,hIdx(b,c),v);
 function egDeel(L){const E=egVan(L),b=E.nu;if(!b||egAf(E,b))return null;const s=egP(E,b);return {label:egTekst(b,s,s.c),link:linkVan('vrij',hIdx(b,s.c),s.v)}}
 let egMeer=null,egOpen=false;
-function egKlaar(k,ht,vt){const L=inst().lees||{},E=egVan(L),b=E.nu,voor=alles(k),oud=(data[k]||{}).deel,erbij=oud&&oud.s==='eigen'&&oud.eg;if(!b||egAf(E,b))return zet(k,{b:1});
-  const s=egP(E,b),c=ht==null?s.c:ht,v=vt&&vt<laatsteVers(b,c)?vt:null,na=v?{c,v:v+1}:{c:c+1,v:1};while(na.v>1&&isWeg(b,na.c,na.v))na.v++;
-  const af=na.c>HFST[b-1],label=egTekst(b,s,c,v||undefined);egMeer=null;egOpen=false;
+// portie van de dag: vanaf waar je bent (cur) tot en met hoofdstuk e; wat je vandaag al las gaat eraf
+const egLog=d=>d&&d.s==='eigen'&&d.eg||[];
+function egPerDag(E,over){const tk=egDatum(E),d=tk?Math.round((datumVan(tk)-datumVan(sleutel(new Date())))/864e5)+1:0;return d>0?Math.max(1,Math.ceil(over/d)):E.pd||1}
+function egPortie(k){const E=egVan(inst().lees||{}),b=E.nu;if(!b||egAf(E,b))return null;const cur=egP(E,b),al=egLog((data[k]||{}).deel).reduce((a,x)=>a+x.na.c-x.van.c,0),
+  e=Math.min(HFST[b-1],cur.c+Math.max(1,egPerDag(E,EGN-egTot(E)+al)-al)-1);return {cur,e,label:egTekst(b,cur,e),link:linkVan('vrij',hIdx(b,cur.c),cur.v)}}
+// ht, vt: tot welk hoofdstuk en vers; zonder die twee de hele portie
+function egKlaar(k,ht,vt){const E=egVan(inst().lees||{}),b=E.nu,voor=alles(k),P=egPortie(k);if(!P)return zet(k,{b:1});
+  const s=P.cur,c=ht==null?P.e:ht,v=vt&&vt<laatsteVers(b,c)?vt:null,na=v?{c,v:v+1}:{c:c+1,v:1};while(na.v>1&&isWeg(b,na.c,na.v))na.v++;
+  const af=na.c>HFST[b-1],log=egLog((data[k]||{}).deel).slice(),l=log[log.length-1],vast=l&&l.b===b&&l.na.c===s.c&&l.na.v===s.v;
+  // sluit het aan op wat je vandaag al las, dan wordt het één stuk
+  if(vast)log[log.length-1]={b,van:l.van,na};else log.push({b,van:s,na});egMeer=null;egOpen=false;
   egBewaar(Object.assign({},E,{nu:af?null:b,p:Object.assign({},E.p,{[b]:na})}));
-  zet(k,{b:1,deel:{s:'eigen',label:(erbij?oud.label+' · ':'')+label,link:erbij?oud.link:linkVan('vrij',hIdx(b,s.c),s.v),eg:(erbij?oud.eg:[]).concat({b,van:s,na})}});
+  zet(k,{b:1,deel:{s:'eigen',label:log.map(x=>x.na.v>1?egTekst(x.b,x.van,x.na.c,x.na.v-1):egTekst(x.b,x.van,x.na.c-1)).join(' · '),link:linkVan('vrij',hIdx(log[0].b,log[0].van.c),log[0].van.v),eg:log}});
   if(af&&!(!voor&&alles(k)))confetti()}
 function egTerug(d){const E=egVan(inst().lees||{}),P=Object.assign({},E.p);let nu=E.nu;(d.eg||[]).slice().reverse().forEach(x=>{const p=egP({p:P},x.b);if(p.c===x.na.c&&p.v===x.na.v){P[x.b]=x.van;nu=x.b}});egMeer=null;egBewaar(Object.assign({},E,{p:P,nu}))}
 function egKies(b){const E=egVan(inst().lees||{});egOpen=false;egBewaar(Object.assign({},E,{nu:b}));teken();scrollTo({top:0,behavior:'smooth'})}
@@ -742,7 +750,7 @@ function egVink(b){const E=egVan(inst().lees||{}),P=Object.assign({},E.p),O=Obje
   egBewaar(Object.assign({},E,{p:P,o:O,nu:E.nu===b&&P[b]&&P[b].c>HFST[b-1]?null:E.nu}));tekenLezen()}
 // hoeveel hoofdstukken per dag ongeveer genoeg is; elke dag opnieuw berekend, dus achterlopen bestaat niet
 const egDatum=E=>!E.tot?null:typeof E.tot==='number'?E.tot+'-12-31':E.tot,egMooi=k=>nl(datumVan(k),{day:'numeric',month:'long',year:'numeric'});
-function egTempo(E){const tk=egDatum(E);if(!tk)return '';const n=EGN-egTot(E),d=Math.round((datumVan(tk)-datumVan(sleutel(new Date())))/864e5)+1;if(n<=0)return '';if(d<1)return 'Je einddatum is geweest. Kies gerust een nieuwe, je voortgang blijft staan.';
+function egTempo(E){const tk=egDatum(E),n=EGN-egTot(E);if(!tk)return n>0&&E.nu?(E.pd>1?E.pd+' hoofdstukken':'1 hoofdstuk')+' per dag':'';const d=Math.round((datumVan(tk)-datumVan(sleutel(new Date())))/864e5)+1;if(n<=0)return '';if(d<1)return 'Je einddatum is geweest. Kies gerust een nieuwe, je voortgang blijft staan.';
   const x=n/d,l=Math.floor(x),h=Math.ceil(x);if(x>15)return egMooi(tk)+' is wel erg krap. Kies gerust een latere datum.';return (x>1?'Ongeveer '+(l===h?l:l+' à '+h)+' per dag':x>.7?'Ongeveer 1 per dag':'Een paar hoofdstukken per week')+' tot '+egMooi(tk)+'.'}
 function tekenEg(v,vk,r,L,isNu,dnaam){
   const E=egVan(L),b=E.nu,di=deelInfo(r.deel),gelezen=!!(di&&di.s==='eigen'),gedaan=gelezen&&egMeer!==vk,tot=egTot(E),d=egDeel(L);
@@ -750,8 +758,8 @@ function tekenEg(v,vk,r,L,isNu,dnaam){
   if(gedaan){const rij=el('div','rij'),a=el('a','jwknop','Open in JW Library ›');a.href=di.link;a.target='_blank';a.rel='noopener';v.append(el('b','',(isNu?'Vandaag gelezen: ':'Gelezen: ')+di.label));rij.append(a,knopGelezen(true,'',()=>kiesB(vk,0)));v.append(rij);
     const x=(r.deel.eg||[]).slice(-1)[0];if(x&&egAf(E,x.b)&&tot<EGN)v.append(el('p','af','✓ '+BOEKEN[x.b-1]+' is uit!'));
     if(d){v.append(el('p','klein','Volgende keer: '+d.label));const m=el('button','linkknop','Nog meer gelezen? Vul aan ›');m.disabled=!klaar;m.onclick=()=>{egMeer=vk;tekenLezen()};v.append(m)}
-  }else if(d){const s=egP(E,b),rij=el('div','rij'),a=el('a','jwknop','Open in JW Library ›');a.href=d.link;a.target='_blank';a.rel='noopener';
-    v.append(el('b','','Je bent bij '+d.label));rij.append(a,knopGelezen(false,'Hoofdstuk gelezen',()=>egKlaar(vk)));v.append(rij);
+  }else if(d){const s=egP(E,b),P=egPortie(vk),rij=el('div','rij'),a=el('a','jwknop','Open in JW Library ›');a.href=P.link;a.target='_blank';a.rel='noopener';
+    v.append(el('b','',(isNu?'Vandaag: ':'Op '+dnaam+': ')+P.label));rij.append(a,knopGelezen(false,P.e>s.c?'Alles gelezen':'Hoofdstuk gelezen',()=>egKlaar(vk)));v.append(rij);
     const det=el('details','deels'),sum=el('summary','sumknop','Tot hier gelezen…'),fr=el('div','totrij'),cs=el('select'),vs=el('select');cs.setAttribute('aria-label','Hoofdstuk');vs.setAttribute('aria-label','Laatste vers dat je las');
     for(let c=s.c;c<=HFST[b-1];c++)cs.append(new Option(bnaam(b)+' '+c,c));const vul=()=>versKeus(vs,[b,+cs.value],+cs.value===s.c?s.v:1,true);cs.onchange=vul;vul();
     const ok=el('button','','Opslaan');ok.disabled=!klaar;ok.onclick=()=>egKlaar(vk,+cs.value,vs.value?+vs.value:null);fr.append(cs,el('span','','vers'),vs,ok);det.append(sum,fr,el('p','klein','Kies het hoofdstuk waar je stopte en het laatste vers dat je las. De volgende keer ga je daarna verder.'));v.append(det);
@@ -762,11 +770,14 @@ function tekenEg(v,vk,r,L,isNu,dnaam){
     if(n){const q=el('button','linkknop','Verder met '+BOEKEN[n-1]+' ›');q.disabled=!klaar;q.onclick=()=>egKies(n);v.append(q)}}
   v.append(miniBalk(tot/EGN),el('p','klein',tot+' van de '+EGN+' hoofdstukken'));
   const t=egTempo(E);if(t)v.append(el('p','klein',t));
-  const kiezen=!d&&!gedaan&&tot<EGN,det=el('details','deels');det.open=egOpen;det.ontoggle=()=>{egOpen=det.open};det.append(el('summary','sumknop',kiezen?'Kies een Bijbelboek':'Bijbelboeken en einddatum'));
-  if(!kiezen&&tot<EGN){const lab=el('label','rij verdeel'),sd=el('select'),nuD=new Date(),tk=egDatum(E),zelf=el('input'),zetD=x=>{egOpen=true;egBewaar(Object.assign({},egVan(inst().lees||{}),{tot:x}));tekenLezen()},na=m=>{const t=new Date(nuD.getFullYear(),nuD.getMonth()+m,1),dg=Math.min(nuD.getDate(),new Date(t.getFullYear(),t.getMonth()+1,0).getDate());return sleutel(new Date(t.getFullYear(),t.getMonth(),dg))};
-    sd.append(new Option('Geen datum',''));if(tk)sd.append(new Option(nl(datumVan(tk),{day:'numeric',month:'short',year:'numeric'}),tk));[['Over een half jaar',6],['Over 1 jaar',12],['Over 2 jaar',24],['Over 3 jaar',36]].forEach(([t,m])=>sd.append(new Option(t,'m'+m)));sd.append(new Option('Zelf kiezen…','zelf'));sd.value=tk||'';sd.disabled=!klaar;
+  const kiezen=!d&&!gedaan&&tot<EGN,det=el('details','deels');det.open=egOpen;det.ontoggle=()=>{egOpen=det.open};det.append(el('summary','sumknop',kiezen?'Kies een Bijbelboek':'Bijbelboeken en tempo'));
+  if(!kiezen&&tot<EGN){const lab=el('label','rij verdeel'),sd=el('select'),nuD=new Date(),tk=egDatum(E),zelf=el('input'),zetD=x=>{egOpen=true;egBewaar(Object.assign({},egVan(inst().lees||{}),{tot:x}));teken()},na=m=>{const t=new Date(nuD.getFullYear(),nuD.getMonth()+m,1),dg=Math.min(nuD.getDate(),new Date(t.getFullYear(),t.getMonth()+1,0).getDate());return sleutel(new Date(t.getFullYear(),t.getMonth(),dg))};
+    const snel=[['Over een half jaar',6],['Over 1 jaar',12],['Over 2 jaar',24],['Over 3 jaar',36]],past=snel.find(x=>na(x[1])===tk);
+    // de gekozen datum staat er alleen apart bij als hij niet al bij 'Over een half jaar' en zo hoort
+    sd.append(new Option('Geen datum',''));if(tk&&!past)sd.append(new Option(nl(datumVan(tk),{day:'numeric',month:'short',year:'numeric'})+' (gekozen)',tk));snel.forEach(([t,m])=>sd.append(new Option(t,'m'+m)));sd.append(new Option('Zelf kiezen…','zelf'));sd.value=past?'m'+past[1]:tk||'';sd.disabled=!klaar;
     zelf.type='date';zelf.min=sleutel(plus(nuD,1));zelf.value=tk||na(12);zelf.setAttribute('aria-label','Einddatum');const rij=el('div','totrij'),ok=el('button','','Opslaan');rij.hidden=true;ok.onclick=()=>{if(/^\d{4}-\d\d-\d\d$/.test(zelf.value)&&zelf.value>=zelf.min)zetD(zelf.value);else zelf.focus()};rij.append(zelf,ok);
-    sd.onchange=()=>{const w=sd.value;rij.hidden=w!=='zelf';if(w==='zelf')return;zetD(!w?null:w[0]==='m'?na(+w.slice(1)):w)};lab.append(el('span','','Mijn einddatum'),sd);det.append(lab,rij)}
+    sd.onchange=()=>{const w=sd.value;rij.hidden=w!=='zelf';if(w==='zelf')return;zetD(!w?null:w[0]==='m'?na(+w.slice(1)):w)};lab.append(el('span','','Mijn einddatum'),sd);det.append(lab,rij);
+    if(!tk){const lp=el('label','rij verdeel'),sp=el('select');for(let i=1;i<=10;i++)sp.append(new Option(i+(i>1?' hoofdstukken':' hoofdstuk'),i));sp.value=E.pd||1;sp.disabled=!klaar;sp.onchange=()=>{egOpen=true;egBewaar(Object.assign({},egVan(inst().lees||{}),{pd:+sp.value}));teken()};lp.append(el('span','','Per dag'),sp);det.append(lp)}}
   if(!kiezen)det.append(el('p','klein','Tik op een Bijbelboek om daar te lezen. Met ✓ vink je een boek af dat je al gelezen hebt.'));
   [['Hebreeuwse Geschriften',1,39],['Griekse Geschriften',40,66]].forEach(([g,x,y])=>{det.append(el('p','owgroep',g));for(let i=x;i<=y;i++){const n=egP(E,i).c-1,H=HFST[i-1],af=egAf(E,i),rw=el('div','owrij'),q=el('button','owitem'+(i===b?' nu':'')),c=el('button','owvink'+(af?' aan':''),'✓');
     q.append(el('span','',BOEKEN[i-1]+(n&&!af?' · '+n+' van de '+H:'')));if(n&&!af)q.append(miniBalk(n/H,'mini'));q.disabled=!klaar||af;c.disabled=!klaar;c.setAttribute('aria-label',BOEKEN[i-1]+(af?' niet meer als gelezen markeren':' als gelezen markeren'));c.setAttribute('aria-pressed',af);
