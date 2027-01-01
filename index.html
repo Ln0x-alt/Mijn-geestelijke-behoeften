@@ -189,6 +189,11 @@ nav button[hidden],#metjrij[hidden]{display:none}#taakkeuze .rij,#weekkeuze .rij
 .ntzoek{display:flex;gap:8px;margin:12px 0}.ntzoek input,.ntzoek select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:42px;padding:4px 10px;min-width:0}.ntzoek input{flex:1}
 .nt{background:var(--vlak);border-left:3px solid var(--blauw);border-radius:4px;padding:12px 14px;margin:8px 0}.nt>a{color:var(--blauw);font-weight:600;text-decoration:none;font-size:.95rem}.nt p{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 8px}.nt .rij{margin:0;gap:10px}.nt .linkknop{margin:0;font-size:.9rem}
 .ntopen,.ntklaar{display:flex;align-items:center;gap:8px;font-size:.85rem;min-height:36px;padding:4px 10px;background:var(--bg)}.ntklaar{border-color:var(--ok)}
+/* herinneringen */
+.hr{display:flex;align-items:center;border-top:1px solid var(--line)}.hr:first-child{border-top:0}.hr .hopen{flex:1;min-width:0;display:flex;gap:14px;align-items:center;text-align:left;border:0;background:none;padding:10px 0;line-height:1.3;color:inherit;min-height:48px}.hr .ht{font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums}.hr .hm{min-width:0;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}.hr.uit .hopen{opacity:.6}.hr label{padding:10px 0 10px 12px;display:flex}#hlijst:not(:empty){margin-bottom:10px}#hmelding:empty{display:none}#hmelding{margin-top:10px}#hpriv{margin:10px 0 0}
+#hmaak .hlbl{display:block;margin:0 0 6px;font-weight:600}#hmaak .hlbl .klein{font-weight:400}#hmaak p.klein{margin:0 0 6px}.hkeus{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.hkeus button{padding:8px 12px;text-align:left;line-height:1.25;min-height:44px}.hdgn{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:0 0 16px}.hdgn button{padding:0;min-height:44px}#hmaak [aria-pressed=true]{background:var(--blauw);border-color:var(--blauw);color:var(--op);font-weight:600}
+.huur{display:flex;align-items:center;gap:8px;margin:2px 0 16px}.huur .hlbl{flex:1;margin:0!important}.huur select{width:auto;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px}#htitel{margin:0 0 16px}.hvoorb{background:var(--bg);border-radius:14px;padding:11px 14px;margin:0 0 16px;line-height:1.35;overflow-wrap:break-word}.hvoorb span{display:block}#hvt{font-weight:600}
+#hmaak{padding-bottom:0}.hvoet{position:sticky;bottom:0;background:var(--vlak);border-top:1px solid var(--line);padding:12px 0 16px}#hdicht{border-radius:50%;width:44px;height:44px;padding:0;flex:none}#hfout:empty{display:none}#hbewaar{background:var(--blauw);border-color:var(--blauw);color:var(--op);font-weight:600;width:100%}.hvoet .rij{margin:8px 0 0;gap:8px}.hvoet .rij[hidden]{display:none}.hvoet .rij button{flex:1}:root{--hrood:#a32020}:root[data-theme=dark]{--hrood:#ff9c94}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hrood:#ff9c94}}.hfoutje{color:var(--hrood)!important}
 </style>
 </head>
 <body>
@@ -268,7 +273,14 @@ nav button[hidden],#metjrij[hidden]{display:none}#taakkeuze .rij,#weekkeuze .rij
 </div>
 </section>
 </main>
-<dialog id="kleuren"><div class="dkop"><h2>Instellingen</h2><button id="kleurdicht" aria-label="Sluiten">✕</button></div><section class="sectie"><b>Elke dag</b><p class="klein">Kies wat je wilt bijhouden. Zet je iets uit, dan blijft bewaard wat je al had ingevuld.</p><div id="taakkeuze"></div><label class="rij optie" id="metjrij"><span>Telt mee voor een groene dag<small class="klein">Schrijf je maar af en toe? Zet dit dan uit. Je dag wordt ook groen als je niets schrijft, en journallen kan nog steeds.</small></span><input type="checkbox" id="metj"></label><label class="rij optie" id="metntrij"><span>Aantekeningen maken<small class="klein">Schrijf op wat je opvalt of nog wilt uitzoeken.</small></span><input type="checkbox" id="metnt"></label></section><section class="sectie"><b>Elke week</b><p class="klein">Kies op welke dag je dit wilt doen. Je ziet het alleen op die dag.</p><div id="weekkeuze"></div><label class="rij optie" id="metstudierij"><span>Tabblad Studie laten zien<small class="klein">Komt binnenkort.</small></span><input type="checkbox" id="metstudie"></label></section><section class="sectie"><b>Weergave</b><div class="rij"><span>Licht of donker</span><button id="licht"></button></div><label class="rij" id="geluidrij"><span>Geluid bij het afvinken</span><input type="checkbox" id="geluidaan"></label><label class="rij" id="lamprij"><span>Lamplicht<small class="klein">Je app gaat warmer gloeien als je lampje feller brandt.</small></span><input type="checkbox" id="lampaan"></label><span class="klein">Kleur</span><div id="stalen"></div></section><section class="sectie"><b>Gegevens</b><p class="klein">Bewaar een kopie van je vinkjes, journal en aantekeningen, zeker voordat je een nieuwe telefoon neemt.</p><div class="rij"><button id="exporteer">Back-up maken</button><button id="importeer">Terugzetten</button></div><input type="file" id="bestand" accept=".json,application/json" hidden><p class="klein" id="backupmelding"></p></section><section class="sectie"><b>Hulp</b><button id="uitleg" class="breed">Uitleg opnieuw bekijken</button><p class="eigen">Dit is een persoonlijk project en geen officiële app van Jehovah’s Getuigen.</p></section></dialog>
+<dialog id="hmaak" aria-labelledby="hkop"><div class="dkop"><h2 id="hkop" tabindex="-1">Herinnering</h2><button id="hdicht" aria-label="Sluiten">✕</button></div>
+<p class="hlbl">Waarvoor?</p><p class="klein">Elke dag</p><div class="hkeus" id="htaken"></div><p class="klein">Elke week</p><div class="hkeus" id="hweek"></div>
+<div class="huur"><span class="hlbl">Hoe laat?</span><select id="huur" aria-label="Uur"></select><span>:</span><select id="hmin" aria-label="Minuten"></select></div>
+<p class="hlbl">Op welke dagen?</p><div class="hdgn" id="hdagen"></div>
+<label class="hlbl" for="htitel">Eigen titel <span class="klein">(mag leeg blijven)</span></label><input type="text" id="htitel" maxlength="40" autocomplete="off" enterkeyhint="done">
+<p class="hlbl">Zo ziet je melding eruit</p><div class="hvoorb"><span id="hvt"></span><span id="hvb" class="klein"></span></div>
+<div class="hvoet"><p class="klein" id="hfout" role="alert"></p><button id="hbewaar" class="breed">Bewaren</button><div class="rij" id="hextra"><button id="hweg">Verwijderen</button><button id="hproef">Stuur nu een proef</button></div></div></dialog>
+<dialog id="kleuren"><div class="dkop"><h2>Instellingen</h2><button id="kleurdicht" aria-label="Sluiten">✕</button></div><section class="sectie"><b>Elke dag</b><p class="klein">Kies wat je wilt bijhouden. Zet je iets uit, dan blijft bewaard wat je al had ingevuld.</p><div id="taakkeuze"></div><label class="rij optie" id="metjrij"><span>Telt mee voor een groene dag<small class="klein">Schrijf je maar af en toe? Zet dit dan uit. Je dag wordt ook groen als je niets schrijft, en journallen kan nog steeds.</small></span><input type="checkbox" id="metj"></label><label class="rij optie" id="metntrij"><span>Aantekeningen maken<small class="klein">Schrijf op wat je opvalt of nog wilt uitzoeken.</small></span><input type="checkbox" id="metnt"></label></section><section class="sectie"><b>Elke week</b><p class="klein">Kies op welke dag je dit wilt doen. Je ziet het alleen op die dag.</p><div id="weekkeuze"></div><label class="rij optie" id="metstudierij"><span>Tabblad Studie laten zien<small class="klein">Komt binnenkort.</small></span><input type="checkbox" id="metstudie"></label></section><section class="sectie" id="hvak"><b>Herinneringen</b><p class="klein" id="hleeg">Wil je een seintje krijgen? Kies zelf waarvoor en wanneer.</p><div id="hlijst"></div><button id="hnieuw" class="breed">+ Herinnering toevoegen</button><button id="hweer" class="breed" hidden>Meldingen weer aanzetten</button><p class="klein" id="hmelding" role="status"></p><p class="klein" id="hpriv">Je titels en taken blijven op je telefoon. Een kleine server stuurt het seintje. Die kent alleen het meldingsadres van je telefoon, je tijden, de dagen en je tijdzone.</p></section><section class="sectie"><b>Weergave</b><div class="rij"><span>Licht of donker</span><button id="licht"></button></div><label class="rij" id="geluidrij"><span>Geluid bij het afvinken</span><input type="checkbox" id="geluidaan"></label><label class="rij" id="lamprij"><span>Lamplicht<small class="klein">Je app gaat warmer gloeien als je lampje feller brandt.</small></span><input type="checkbox" id="lampaan"></label><span class="klein">Kleur</span><div id="stalen"></div></section><section class="sectie"><b>Gegevens</b><p class="klein">Bewaar een kopie van je vinkjes, journal en aantekeningen, zeker voordat je een nieuwe telefoon neemt.</p><div class="rij"><button id="exporteer">Back-up maken</button><button id="importeer">Terugzetten</button></div><input type="file" id="bestand" accept=".json,application/json" hidden><p class="klein" id="backupmelding"></p></section><section class="sectie"><b>Hulp</b><button id="uitleg" class="breed">Uitleg opnieuw bekijken</button><p class="eigen">Dit is een persoonlijk project en geen officiële app van Jehovah’s Getuigen.</p></section></dialog>
 <dialog id="nieuw"><b tabindex="-1" autofocus style="outline:0">Nieuw in de app</b><p><strong>Elk vinkje telt.</strong> Bij elke taak die lukt, krijg je een klein feestje.</p><p><strong>Je lampje groeit mee.</strong> Lees je een week lang elke dag in de Bijbel, dan brandt het op z’n felst.</p><p><strong>Aantekeningen.</strong> Schrijf bij Lezen op wat je opvalt of nog wilt uitzoeken.</p><p><strong>Teruglezen.</strong> In je Journal vind je alles wat je eerder schreef.</p><p class="kieszelf"><strong>Kies wat bij je past.</strong> Taken, aantekeningen en geluid kun je uitzetten bij ⚙.</p><div class="rij"><button id="nieuwkies">Instellingen</button><button id="nieuwlater">Aan de slag</button></div></dialog><dialog id="welkom"><b tabindex="-1" autofocus style="outline:0">Welkom bij Mijn geestelijke routine</b><p>Vink elke dag je taken af met ✓ of ✗. Is alles gelukt, dan krijg je een klein feestje.</p><p>Vergeten af te vinken? Tik op een dag in de kalender op het Overzicht.</p><p>Bij Lezen kies je een leesschema en maak je aantekeningen bij wat je leest.</p><p>Bij Teksten vind je Bijbelteksten die je aanmoedigen, en bij Journal lees je terug wat je eerder schreef.</p><p>Via ⚙ kies je je kleuren, kies je welke taken je bijhoudt en maak je een back-up. Je gegevens staan alleen op dit apparaat.</p><p class="eigen">Dit is een persoonlijk project en geen officiële app van Jehovah’s Getuigen.</p><button id="welkomok">Aan de slag</button></dialog>
 <div id="schuif" aria-hidden="true"></div>
 <nav></nav>
@@ -922,6 +934,124 @@ async function start(){
   },()=>{clearTimeout(traag);if(!uitDb){col=null;return lokaal()}$('opslag').textContent='Laden lukte niet. Open de app opnieuw.'});
 }
 start();
+</script>
+<script>
+// ==== herinneringen: de lijst staat op de telefoon, de server stuurt alleen op tijd een leeg seintje ====
+(() => {
+const SERVER = 'https://herinnering.mijn-routine.workers.dev';
+// (dit stukje staat ook in sw.js)
+const TAKEN = { d: 'Dagtekst', g: 'Persoonlijk gebed', b: 'Bijbel lezen', j: 'Journalling', ld: 'Leven-en-dienenvergadering voorbereiden', ga: 'Gezinsaanbidding', ws: 'Wachttoren-studie voorbereiden', ps: 'Persoonlijke studie' };
+const opRij = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' en ' + l[l.length - 1];
+const klein = l => l.map((t, i) => i ? t[0].toLowerCase() + t.slice(1) : t);
+const namen = taken => opRij(klein(Object.keys(TAKEN).filter(k => taken.includes(k)).map(k => TAKEN[k])));
+const titelVan = h => h.titel || namen(h.taken);
+// de melding zelf: je eigen titel of gewoon Herinnering, en daaronder waar het over gaat
+// twee herinneringen op dezelfde tijd worden samen een melding
+const melding = l => ({ titel: opRij(l.map(h => h.titel).filter(Boolean)) || 'Herinnering', tekst: namen(l.flatMap(h => h.taken)) });
+// een klein kastje op de telefoon zelf, waar de titels in blijven
+const kast = (wijze, doe) => new Promise((ja, nee) => {
+  const o = indexedDB.open('herinnering', 1);
+  o.onupgradeneeded = () => o.result.createObjectStore('k');
+  o.onerror = () => nee(o.error);
+  o.onsuccess = () => { const t = o.result.transaction('k', wijze), v = doe(t.objectStore('k')); t.oncomplete = () => { o.result.close(); ja(v.result); }; t.onerror = t.onabort = () => { o.result.close(); nee(t.error); }; };
+});
+const pak = naam => kast('readonly', k => k.get(naam)), leg = (naam, w) => kast('readwrite', k => k.put(w, naam));
+const MAX = 6, DAG = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'], DAGVOL = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag'], WEEK = weekTaken.map(t => t[0]);
+const zeg = (t, fout) => { $('hmelding').textContent = t; $('hmelding').classList.toggle('hfoutje', !!fout); };
+const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Amsterdam';
+let lijst = [], sub = null, nu = null, zelfDag = false, sleutel = null;
+
+async function vraag(pad, v) {
+  let a;
+  try { a = await (await fetch(SERVER + pad, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(v || {}) })).json(); } catch { throw Error('geen verbinding met de server'); }
+  if (a.fout) throw Error(a.fout);
+  return a;
+}
+const haalSleutel = () => sleutel = sleutel || vraag('/sleutel').then(a => Uint8Array.from(atob(a.sleutel.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))).catch(e => { sleutel = null; throw e; });
+// dit gaat naar de server: alleen tijden en dagen
+function tijden(l) {
+  const o = {};
+  l.filter(h => h.aan).forEach(h => o[h.tijd] = [...new Set((o[h.tijd] || '') + h.dagen)].sort().join(''));
+  return Object.keys(o).sort().map(t => ({ tijd: t, dagen: o[t] }));
+}
+// eerst de server, dan pas bewaren: zo klopt de lijst altijd met wat er echt gebeurt
+async function opslaan(l) {
+  const t = tijden(l);
+  if (SERVER) {
+    if (t.length) {
+      if (await Notification.requestPermission() !== 'granted') throw Error('meldingen staan uit voor deze app. Je kunt ze aanzetten bij de instellingen van je telefoon');
+      const reg = await navigator.serviceWorker.ready;
+      sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: await haalSleutel() });
+    }
+    if (sub) await vraag('/bewaar', { adres: sub.endpoint, zone: zone(), lijst: t });
+  }
+  await leg('stand', { lijst: l, zone: zone() });
+  lijst = l; $('hweer').hidden = true; toon();
+}
+const dagTekst = d => d.length === 7 ? 'elke dag' : d === '12345' ? 'maandag tot en met vrijdag' : d === '67' ? 'in het weekend' : 'op ' + opRij([...d].map(x => (d.length > 2 ? DAG : DAGVOL)[x - 1]));
+function toon() {
+  lijst.sort((a, b) => a.tijd < b.tijd ? -1 : a.tijd > b.tijd ? 1 : 0);
+  $('hleeg').hidden = lijst.length > 0; $('hnieuw').hidden = lijst.length >= MAX; $('hlijst').replaceChildren();
+  for (const h of lijst) {
+    const r = el('div', 'hr' + (h.aan ? '' : ' uit')), o = el('button', 'hopen'), m = el('span', 'hm', titelVan(h)), lb = el('label'), v = el('input');
+    m.append(el('small', 'klein', (h.titel ? namen(h.taken) + ', ' : '') + dagTekst(h.dagen))); o.append(el('span', 'ht', h.tijd), m); o.onclick = () => open(h);
+    v.type = 'checkbox'; v.checked = h.aan; v.setAttribute('aria-label', titelVan(h) + ' om ' + h.tijd + ' aan of uit');
+    v.onchange = async () => { v.disabled = true; try { await opslaan(lijst.map(x => x.id === h.id ? { ...x, aan: !h.aan } : x)); zeg(h.aan ? 'Staat uit.' : 'Staat aan.'); } catch (e) { toon(); zeg('Dat lukte niet: ' + e.message + '.', 1); } };
+    lb.append(v); r.append(o, lb); $('hlijst').append(r);
+  }
+}
+// ---- het venster om een herinnering te maken ----
+for (let i = 0; i < 24; i++) $('huur').add(new Option(String(i).padStart(2, '0')));
+for (let i = 0; i < 60; i += 5) $('hmin').add(new Option(String(i).padStart(2, '0')));
+for (const k in TAKEN) { const b = el('button', '', TAKEN[k]); b.dataset.k = k; b.onclick = () => { nu.taken = nu.taken.includes(k) ? nu.taken.filter(x => x !== k) : [...nu.taken, k]; slimmeDag(); kijk(); }; $(WEEK.includes(k) ? 'hweek' : 'htaken').append(b); }
+DAG.forEach((d, i) => { const k = String(i + 1), b = el('button', '', d); b.dataset.k = k; b.setAttribute('aria-label', DAGVOL[i]); b.onclick = () => { zelfDag = true; nu.dagen = nu.dagen.includes(k) ? nu.dagen.replace(k, '') : [...nu.dagen, k].sort().join(''); kijk(); }; $('hdagen').append(b); });
+// een weektaak begint op de dag die je bij Elke week gekozen hebt. Kies je zelf dagen, dan blijven we ervan af
+function slimmeDag() {
+  if (zelfDag) return;
+  const w = nu.taken.filter(k => WEEK.includes(k)), dag = k => { const d = weekDag(k); return String((d < 0 ? weekTaken.find(t => t[0] === k)[2] : d) + 1); };
+  nu.dagen = w.length && w.length === nu.taken.length ? [...new Set(w.map(dag))].sort().join('') : '1234567';
+}
+function kijk() {
+  document.querySelectorAll('#htaken button,#hweek button').forEach(b => b.setAttribute('aria-pressed', nu.taken.includes(b.dataset.k))); [...$('hdagen').children].forEach(b => b.setAttribute('aria-pressed', nu.dagen.includes(b.dataset.k)));
+  nu.tijd = $('huur').value + ':' + $('hmin').value; nu.titel = $('htitel').value.trim(); $('hfout').textContent = '';
+  const m = melding([nu]); $('hvt').textContent = m.titel; $('hvb').textContent = m.tekst || 'Kies hierboven waarvoor';
+}
+function open(h) {
+  nu = h ? { ...h, taken: [...h.taken] } : { id: Date.now().toString(36), taken: [], tijd: '08:00', dagen: '1234567', titel: '', aan: true };
+  zelfDag = !!h; document.querySelectorAll('#htaken button').forEach(b => b.hidden = !taakAan(b.dataset.k) && !nu.taken.includes(b.dataset.k));
+  $('hkop').textContent = h ? 'Herinnering aanpassen' : 'Nieuwe herinnering'; $('hextra').hidden = !h; [$('huur').value, $('hmin').value] = nu.tijd.split(':'); $('htitel').value = nu.titel; kijk(); zeg('');
+  $('hmaak').showModal(); $('hmaak').scrollTop = 0; $('hkop').focus({ preventScroll: true }); schuif();
+  if (SERVER) haalSleutel().catch(() => {});
+}
+$('huur').onchange = $('hmin').onchange = $('htitel').oninput = kijk; $('htitel').onkeydown = e => { if (e.key === 'Enter') $('htitel').blur(); };
+$('hnieuw').onclick = () => open(); $('hdicht').onclick = () => $('hmaak').close();
+const fout = (t, f) => { $('hfout').classList.toggle('hfoutje', !!f); $('hfout').textContent = t; };
+async function doe(f) { const l = [...$('hmaak').querySelectorAll('.hvoet button')]; l.forEach(b => b.disabled = true); fout('Even geduld…'); try { await f(); } catch (e) { fout('Dat lukte niet: ' + e.message + '.', 1); } l.forEach(b => b.disabled = false); }
+$('hbewaar').onclick = () => {
+  kijk(); if (!nu.taken.length) return fout('Kies eerst waarvoor je een herinnering wilt.', 1); if (!nu.dagen) return fout('Kies minstens één dag.', 1);
+  doe(async () => { const h = { ...nu, aan: true }; await opslaan([...lijst.filter(x => x.id !== h.id), h]); $('hmaak').close(); zeg(SERVER ? 'Bewaard. Je krijgt een seintje ' + dagTekst(h.dagen) + ' om ' + h.tijd + '.' : 'Bewaard. Dit is het voorbeeld: echte meldingen krijg je alleen in de app op je beginscherm.'); });
+};
+$('hweg').onclick = () => doe(async () => { await opslaan(lijst.filter(x => x.id !== nu.id)); $('hmaak').close(); zeg('Verwijderd.'); });
+$('hproef').onclick = () => { kijk(); if (!nu.taken.length) return; doe(async () => { if (!SERVER) throw Error('in dit voorbeeld worden geen meldingen verstuurd'); if (!sub) throw Error('zet deze herinnering eerst aan'); await leg('proef', { h: nu, tot: Date.now() + 60000 }); await vraag('/proef', { adres: sub.endpoint }); fout('Verstuurd! Doe je scherm maar op slot, hij komt er zo aan.'); }); };
+$('hweer').onclick = async () => { $('hweer').disabled = true; try { await opslaan(lijst); zeg('Je herinneringen staan weer aan.'); } catch (e) { zeg('Dat lukte niet: ' + e.message + '.', 1); } $('hweer').disabled = false; };
+(async () => {
+  const nee = t => { $('hleeg').textContent = t; $('hnieuw').hidden = $('hpriv').hidden = true; };
+  if (SERVER) {
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios && !navigator.standalone) return nee('Zet de app eerst op je beginscherm en open hem daar. Dan kun je hier herinneringen maken.');
+    if (!('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window)) return nee('Deze telefoon of browser kan nog geen meldingen van webapps ontvangen. Op een iPhone heb je iOS 16.4 of nieuwer nodig.');
+  }
+  try {
+    const s = await pak('stand'); lijst = s ? s.lijst : []; toon();
+    // alleen wie herinneringen heeft, praat met de server
+    if (!SERVER || !tijden(lijst).length) return;
+    sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+    if (!sub || Notification.permission !== 'granted') return $('hweer').hidden = false;
+    const op = (await vraag('/status', { adres: sub.endpoint })).lijst;
+    if (JSON.stringify(op) !== JSON.stringify(tijden(lijst)) || s.zone !== zone()) await opslaan(lijst);
+  } catch { /* geen internet: volgende keer weer */ }
+})();
+})();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
