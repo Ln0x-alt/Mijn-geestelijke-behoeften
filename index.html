@@ -38,11 +38,11 @@ cite{display:block;font-style:normal;font-size:.8rem;color:var(--soft)}
 .links b{display:block;width:36px;height:36px;line-height:36px;margin:auto;border-radius:50%;font-size:1.2rem;font-weight:400;color:var(--ink)}
 .nu .links b{background:var(--blauw);color:var(--op)}
 .items{flex:1;min-width:0}
-.blok{display:flex;align-items:center;gap:6px;border-radius:10px;padding:3px 8px;margin-bottom:4px;color:#fff;background:var(--k)}
+.blok{display:flex;align-items:center;gap:6px;border-radius:10px;padding:3px 8px;margin-bottom:4px;background:var(--tegel)}
 .blok span{flex:1;min-width:0;overflow-wrap:anywhere}
-.blok button{width:40px;padding:0;background:#fff;color:#333;border:0}
-.blok .ok[aria-pressed="true"]{background:var(--ok);color:#fff;outline:2px solid #fff}
-.blok .no[aria-pressed="true"]{background:var(--no);color:#fff;outline:2px solid #fff}
+.blok button{width:40px;padding:0;background:var(--bg);border:0}
+.blok .ok[aria-pressed="true"]{background:var(--klaar);color:var(--klaarop)}
+.blok .no[aria-pressed="true"]{background:var(--no);color:#fff}
 .kal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 4px;text-align:center}
 .kal button{padding:0;border-radius:50%;width:100%;max-width:36px;aspect-ratio:1;min-height:0;justify-self:center}
 .maandrij{margin:2px 0}.maandrij h2{margin:0}.maandrij button{border:0;background:none;min-height:32px;width:44px;font-size:1.2rem;color:var(--blauw)}
@@ -52,22 +52,34 @@ dialog input{display:block;width:100%;margin:8px 0}
 textarea{width:100%;min-height:140px;font:inherit;color:inherit;background:var(--vlak);border:1px solid var(--line);border-radius:12px;padding:10px}
 .rij{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
 .klein{font-size:.85rem;color:var(--soft)}
-.blok{flex-wrap:wrap}.blok a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-size:.85rem}
+.blok{flex-wrap:wrap}.blok a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--blauw);font-size:.85rem}
 #lees .nt p{margin:4px 0 0}
 [hidden]{display:none!important}
 
-:root{--kop:#4a2a6b;--vlak:#f3f0f8;--blauw:#5b3c88;--op:#fff;--line:#e1dbea}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--kop:#2a1a42;--bg:#121014;--vlak:#1e1a24;--blauw:#bda2e6;--op:#24123f;--line:#373041}}
-:root[data-theme="dark"]{--kop:#2a1a42;--bg:#121014;--vlak:#1e1a24;--blauw:#bda2e6;--op:#24123f;--line:#373041}
-header,body::before{background:var(--kop)}header{color:#fff;border:0;height:var(--kh);padding:0 8px 0 16px}h1{font-size:clamp(.9rem,4.8vw,1.15rem);font-weight:500;white-space:nowrap}
+:root{--kop:#4a2a6b;--vlak:#f5f5f7;--line:#dfdfe4;--blauw:#5b3c88;--op:#fff;--tegel:#ece6f6;--klaar:var(--ok);--klaarop:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--kop:#2a1a42;--bg:#121212;--vlak:#1c1c1e;--line:#35353a;--blauw:#bda2e6;--op:#24123f;--tegel:#2a1d40}}
+:root[data-theme="dark"]{--kop:#2a1a42;--bg:#121212;--vlak:#1c1c1e;--line:#35353a;--blauw:#bda2e6;--op:#24123f;--tegel:#2a1d40}
+header,body::before{background:var(--kop)}header{color:#fff;border:0;height:var(--kh);padding:0 8px 0 16px}h1{font-size:clamp(.9rem,4.8vw,1.15rem);font-weight:600;white-space:nowrap}
 header button{background:none;border:0;color:#fff;font-weight:600}.knop{display:flex}
 h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--blauw)}
-nav{background:var(--bg);border-top:1px solid var(--line)}nav button[aria-current="page"]{background:none;color:var(--blauw);font-weight:700}
+nav{background:var(--bg);border-top:1px solid var(--line)}nav button[aria-current="page"]{background:none;color:var(--ink);font-weight:700}nav button{color:var(--soft)}
+/* Lamplicht, als extra op elke kleur: --gloed loopt van 0 tot 1 mee met het lampje */
+[data-lamp]{--klaarop:#2e1a04}[data-lamp=licht]{--klaar:#f29a24;--warm:linear-gradient(90deg,#fff0d2,#ffd48a)}[data-lamp=donker]{--klaar:#ffb950;--warm:linear-gradient(90deg,#7c441f,#a85f28 70%,#c47a34)}
+[data-lamp] main>section{position:relative}
+[data-lamp] main>section::before{content:'';position:absolute;inset:-24px -14px auto;height:576px;z-index:-1;pointer-events:none;background:radial-gradient(95% 62% at 50% 22%,rgba(246,165,72,.42),rgba(246,165,72,.13) 55%,transparent);opacity:var(--gloed,0);transition:opacity 1.2s}
+/* Overzicht: dezelfde kleuren als het lampje zelf, een koperen gloed met een heldere kern */
+[data-lamp] #v-home::before{height:680px;opacity:calc((.25 + .75*var(--gloed,0))*var(--aan,0))}
+[data-lamp=donker] #v-home::before{background:radial-gradient(90% 9% at 50% 1%,rgba(255,190,80,.95),rgba(255,140,40,.25) 60%,transparent),radial-gradient(135% 88% at 50% 2%,#8f4b1e,#743d1f 36%,rgba(70,38,26,.8) 66%,transparent)}
+[data-lamp=licht] #v-home::before{background:radial-gradient(85% 34% at 50% 2%,rgba(255,176,60,.75),rgba(255,190,90,.3) 55%,transparent),radial-gradient(135% 88% at 50% 2%,rgba(255,205,125,.8),rgba(255,226,175,.5) 50%,transparent)}
+[data-lamp=donker] .basis{color:#fff6e6;text-shadow:0 1px 8px rgba(0,0,0,.45)}[data-lamp=donker] .basis cite{color:#fff3df}[data-lamp=licht] .basis cite{color:#4a3a22}
+[data-lamp] .stappen i.aan{background:linear-gradient(90deg,#ff9a2e,#ffcf7a);box-shadow:0 0 10px rgba(255,165,60,.55)}
+[data-lamp] .blok .ok[aria-pressed="true"],[data-lamp] .blok .auto.klaar,[data-lamp] .weekrij.aan i{background:linear-gradient(160deg,#ffd98a,#ffa836);box-shadow:0 0 14px rgba(255,170,64,.6)}
+[data-lamp] .blok:has(.ok[aria-pressed="true"],.auto.klaar),[data-lamp] .weekrij.aan{background:var(--warm)}[data-lamp=donker] .blok:has(.ok[aria-pressed="true"],.auto.klaar) a{color:#ffe7c2}[data-lamp=donker] .blok:has(.ok[aria-pressed="true"],.auto.klaar),[data-lamp=donker] .weekrij.aan{color:#fff6e6;box-shadow:inset 0 0 0 1px rgba(255,205,130,.28)}[data-lamp=donker] #v-home .links{color:#ecd9c6}
 nav button::before{content:'';display:block;width:27px;height:27px;margin:0 auto 1px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}[data-t=home]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.35%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2011.2%2012%203.6l9%207.6%27%2F%3E%3Cpath%20d%3D%27M5.4%209.4V20.2h13.2V9.4%27%2F%3E%3Cpath%20d%3D%27M9.7%2020.2v-4.4a2.3%202.3%200%200%201%204.6%200v4.4%27%2F%3E%3C%2Fsvg%3E")}[data-t=lezen]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.35%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%206.6C10%205.1%207%204.6%203%205.1v13c4-.5%207%200%209%201.5%202-1.5%205-2%209-1.5v-13c-4-.5-7%200-9%201.5z%27%2F%3E%3Cpath%20d%3D%27M12%206.6v13%27%2F%3E%3Cpath%20d%3D%27M15.4%205.3v6.2l1.4-1.2%201.4%201.2V4.9%27%2F%3E%3C%2Fsvg%3E")}[data-t=studie]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.35%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2710.4%27%20cy%3D%2710.4%27%20r%3D%276.9%27%2F%3E%3Cpath%20d%3D%27M15.5%2015.5%2021%2021%27%2F%3E%3Cpath%20d%3D%27M7.4%209.1h6M7.4%2012h3.8%27%2F%3E%3C%2Fsvg%3E")}[data-t=journal]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.35%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M16.6%203.9a2%202%200%200%201%202.9%202.9L8.4%2017.9l-4%201.1%201.1-4z%27%2F%3E%3Cpath%20d%3D%27M14.6%205.9l2.9%202.9%27%2F%3E%3Cpath%20d%3D%27M13%2020.2h7.4%27%2F%3E%3C%2Fsvg%3E")}[data-t=teksten]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.35%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%2716%27%20height%3D%2716%27%20rx%3D%272.4%27%2F%3E%3Cpath%20d%3D%27M7.8%209h8.4M7.8%2012.2h8.4M7.8%2015.4h5%27%2F%3E%3C%2Fsvg%3E")}
-.kaart,details{border-radius:4px;border-left:3px solid var(--blauw)}.blok{border-radius:4px}button,input{border-radius:6px}
+.kaart,details{border-radius:4px}.blok{border-radius:4px}button,input{border-radius:6px}
 .themas{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:none;scrollbar-width:none;white-space:nowrap;position:sticky;top:calc(var(--kh) + env(safe-area-inset-top,0px));background:var(--bg);z-index:3;margin:0 -14px 8px;padding:0 14px;border-bottom:1px solid var(--line)}
 .themas::-webkit-scrollbar{display:none}
-#stalen{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+#stalen{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px;margin:16px 0}
 #stalen button{border:0;background:none;padding:0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem}
 #stalen i{display:block;width:44px;height:44px;border-radius:50%;outline:3px solid transparent;outline-offset:2px}
 #stalen button[aria-pressed="true"] i{outline-color:var(--ink)}
@@ -84,7 +96,7 @@ main{min-height:100vh;min-height:100lvh}
 #bericht{display:grid;align-items:end;margin:0 0 4px;font-size:.875rem}#bericht>*{grid-area:1/1}#bericht>[aria-hidden]{visibility:hidden}
 .basis{margin:12px 0 14px;padding:0;border:0;text-align:center;font-size:clamp(1.15rem,5.7vw,1.5rem);font-weight:700;line-height:1.3}.basis cite{margin-top:4px;font-size:.85rem;font-weight:400}
 dialog{max-height:88vh;overflow:auto;overscroll-behavior:none}
-.blok .auto{width:40px;height:40px;display:grid;place-items:center;border-radius:6px;background:rgba(255,255,255,.22);color:#fff;font-size:1.1rem}.blok .auto.klaar{background:var(--ok);outline:2px solid #fff}
+.blok .auto{width:40px;height:40px;display:grid;place-items:center;border-radius:6px;background:var(--bg);color:var(--klaarop);opacity:.55;font-size:1.1rem}.blok .auto.klaar{background:var(--klaar);opacity:1}
 .blok>.auto:last-child{margin-right:46px}
 dialog b{display:block;margin:14px 0 4px}dialog b:first-child{margin-top:0}
 #kleuren input[type=checkbox]{display:inline-block;width:24px;height:24px;min-height:0;margin:0;flex:none}
@@ -95,13 +107,19 @@ dialog b{display:block;margin:14px 0 4px}dialog b:first-child{margin-top:0}
 #lamp .flik{transform-box:fill-box;transform-origin:50% 100%;animation:flikker 2.4s ease-in-out infinite}
 @keyframes flikker{0%,100%{transform:scale(1,1) rotate(0)}30%{transform:scale(.96,1.05) rotate(-2deg)}60%{transform:scale(1.03,.97) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){#lamp .flik{animation:none}}
+/* 0 dagen gelezen: vlammetje uit, pluimpje rook */
+#lamp .rook,#lamp .kooltje{opacity:0;transition:opacity .8s}#lamp .rook ellipse{transform-box:fill-box;transform-origin:center;opacity:0}#lamp.uit .rook ellipse{animation:rook 7s linear infinite}#lamp.uit .rook ellipse:nth-child(2){animation-delay:-0.5s}#lamp.uit .rook ellipse:nth-child(3){animation-delay:-1s}#lamp.uit .rook ellipse:nth-child(4){animation-delay:-1.5s}#lamp.uit .rook ellipse:nth-child(5){animation-delay:-2s}#lamp.uit .rook ellipse:nth-child(6){animation-delay:-2.5s}#lamp.uit .rook ellipse:nth-child(7){animation-delay:-3s}#lamp.uit .rook ellipse:nth-child(8){animation-delay:-3.5s}#lamp.uit .rook ellipse:nth-child(9){animation-delay:-4s}#lamp.uit .rook ellipse:nth-child(10){animation-delay:-4.5s}#lamp.uit .rook ellipse:nth-child(11){animation-delay:-5s}#lamp.uit .rook ellipse:nth-child(12){animation-delay:-5.5s}#lamp.uit .rook ellipse:nth-child(13){animation-delay:-6s}#lamp.uit .rook ellipse:nth-child(14){animation-delay:-6.5s}
+@keyframes rook{0%{transform:translate(0,0) scale(.35);opacity:0}8%{opacity:.85}25%{transform:translate(3px,-20px) scale(.8)}50%{transform:translate(-4px,-45px) scale(1.5);opacity:.5}75%{transform:translate(4px,-72px) scale(2.3);opacity:.22}100%{transform:translate(-1px,-98px) scale(3.2);opacity:0}}
+#lamp.uit .rook{opacity:1}#lamp.uit .kooltje{opacity:.85}#lamp.uit .vlam{transform:scale(0)}#lamp.uit .gloed,#lamp.uit .pad,#lamp.uit .vonk{opacity:0}
+@media(prefers-reduced-motion:reduce){#lamp.uit .rook ellipse{animation-play-state:paused}}
+#lamptip{margin:0 0 12px;text-align:center}#lamptip p{margin:4px 0 8px}#lamptip .rij{justify-content:center;gap:10px}#lamptipja{background:var(--blauw);color:var(--op);border-color:var(--blauw);font-weight:600}
 #lampzin{text-align:center}
 #vandaaglezen small{color:var(--soft)}#vandaaglezen b{display:block;font-size:1.2rem;margin:2px 0 10px}
 .jwknop{display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:6px;background:var(--blauw);color:var(--op);text-decoration:none;font-weight:600}
-#vandaaglezen button.gedaan{background:var(--ok);color:#fff;border-color:var(--ok)}
-.balk{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:14px 0 4px}.balk i{display:block;height:100%;background:var(--ok);transition:width .4s}
-.schema{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;background:var(--vlak);border:0;border-left:3px solid transparent}
-.schema[aria-pressed="true"]{border-left-color:var(--blauw);outline:2px solid var(--blauw)}
+#vandaaglezen button.gedaan{background:var(--klaar);color:var(--klaarop);border-color:var(--klaar)}
+.balk{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:14px 0 4px}.balk i{display:block;height:100%;background:var(--klaar);transition:width .4s}
+.schema{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;background:var(--vlak);border:0}
+.schema[aria-pressed="true"]{outline:2px solid var(--blauw)}
 .schema b{display:block;color:var(--ink)}.schema small,.schema span{display:block;color:var(--soft);font-size:.85rem}
 
 nav button{font-size:.75rem;line-height:1.2;padding:3px 0}
@@ -126,23 +144,27 @@ html,body,dialog{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scro
 .sectie #stalen{margin:10px 0 4px}.sectie .rij{gap:10px}.sectie input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:var(--blauw)}
 .breed{width:100%}
 html,body{overscroll-behavior:none}
+.tegels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:0 0 6px}.tegels>button{position:relative;overflow:hidden;min-height:48px;padding:0;border:0;border-radius:3px;background:var(--tegel);font-size:.95rem}
+.tegels>.tint1{background-image:linear-gradient(var(--tint),var(--tint))}.tegels>.tint2{background-image:linear-gradient(var(--tint),var(--tint)),linear-gradient(var(--tint),var(--tint))}
+.tegels>.af{background:var(--klaar);color:var(--klaarop);font-weight:600}.tegels>button i{position:absolute;left:0;bottom:0;height:4px;background:var(--klaar)}.tegels>.nu{box-shadow:inset 0 0 0 2px var(--blauw);font-weight:700}.tegels>.open{outline:2px solid var(--ink);outline-offset:-2px}
+.tegelinfo{grid-column:1/-1;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:3px 0}.tegelinfo b{font-size:1.05rem!important;margin:0!important}.tegelinfo .rij{margin:8px 0 0;gap:8px}.tegelinfo button{flex:1}.leesboek:not(:disabled){background:var(--blauw);color:var(--op);border-color:var(--blauw);font-weight:600}
 .owgroep{margin:12px 0 4px;font-weight:700;color:var(--blauw);font-size:.85rem}.owitem{display:block;width:100%;text-align:left;margin:4px 0;min-height:38px;padding:6px 12px;font-size:.95rem}.owitem.nu{border-color:var(--blauw);border-width:2px}
 .owrij{display:flex;gap:6px;margin:4px 0}.owrij .owitem{flex:1;margin:0}.owvink{width:44px;flex:none;min-height:38px;padding:0;color:var(--soft)}.owvink.aan{background:var(--ok);border-color:var(--ok);color:#fff}
-.af{color:var(--ok)}.balk.vol i{background:var(--ok)}
+.af{color:var(--ok)}
 .owitem span{display:block}.balk.mini{height:4px;margin:6px 0 2px}
 #vandaaglezen select{max-width:100%}
 #vandaaglezen p.klein a{color:var(--blauw);font-weight:600}
 .deelknop{margin:0;font-size:.95rem}
 nav button[hidden],#metjrij[hidden]{display:none}#taakkeuze .rij,#weekkeuze .rij{min-height:42px}
 
-.weekrij{display:flex;align-items:center;gap:6px;width:100%;text-align:left;margin:0 0 4px;padding:2px 54px 2px 8px;border:0;border-left:3px solid var(--blauw);border-radius:4px;background:var(--vlak)}.weekrij span{flex:1;min-width:0;padding-left:2px}.weekrij i{flex:none;width:40px;height:36px;border-radius:6px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;font-style:normal;color:#fff}.weekrij.aan i{background:var(--ok);border-color:var(--ok)}
+.weekrij{display:flex;align-items:center;gap:6px;width:100%;text-align:left;margin:0 0 4px;padding:2px 54px 2px 8px;border:0;border-radius:4px;background:var(--vlak)}.weekrij span{flex:1;min-width:0;padding-left:2px}.weekrij i{flex:none;width:40px;height:36px;border-radius:6px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;font-style:normal;color:#fff}.weekrij.aan i{background:var(--klaar);border-color:var(--klaar);color:var(--klaarop)}
 #weekkeuze select,.verdeel select{flex:none;width:8em;min-height:42px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 8px}
 #nieuw p{margin:8px 0}#nieuw b{font-size:1.15rem}#nieuw .rij{gap:10px;margin-top:14px}#nieuwlater{background:var(--blauw);color:var(--op);border-color:var(--blauw);font-weight:600}#nieuw .kieszelf{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
 .binnenkort{padding:36px 14px;text-align:center}.binnenkort::before{content:"";display:block;width:64px;height:64px;margin:0 auto 14px;background:var(--blauw);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}.binnenkort h2{margin:0;font-size:1.25rem;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink)}.binnenkort p{margin:8px auto 0;max-width:19em;color:var(--soft)}
-.tekst{display:block;background:var(--vlak);border-left:3px solid var(--blauw);border-radius:4px;padding:12px 14px;margin:8px 0;color:var(--ink);text-decoration:none}.tekst span{display:block}.tekst b{display:block;margin-top:2px;font-size:.9rem;font-weight:600;color:var(--blauw)}.leeshint{margin:4px 0 10px}.basis a{color:inherit}
+.tekst{display:block;background:var(--vlak);border-radius:4px;padding:12px 14px;margin:8px 0;color:var(--ink);text-decoration:none}.tekst span{display:block}.tekst b{display:block;margin-top:2px;font-size:.9rem;font-weight:600;color:var(--blauw)}.leeshint{margin:4px 0 10px}.basis a{color:inherit}
 .eigen{margin:12px 0 4px;padding-top:12px;border-top:1px solid var(--line);font-size:1rem;color:var(--ink)}
 /* klein feestje per vinkje */
-.stappen{display:flex;gap:5px;margin:6px 0 2px}.stappen i{flex:1;height:8px;border-radius:4px;background:var(--line);transition:background .4s}.stappen i.aan{background:var(--ok)}
+.stappen{display:flex;gap:5px;margin:6px 0 2px}.stappen i{flex:1;height:8px;border-radius:4px;background:var(--line);transition:background .4s}.stappen i.aan{background:var(--klaar)}
 /* het lampje in het donker */
 #lamp{max-width:none;margin:0 0 10px;border-radius:14px;overflow:hidden;background:#14101f}
 #lamp .muur{opacity:calc(.05 + .95*var(--fel));transition:opacity .8s}
@@ -183,7 +205,7 @@ nav button[hidden],#metjrij[hidden]{display:none}#taakkeuze .rij,#weekkeuze .rij
 <section id="v-lezen" hidden>
 <div class="themas" id="lztabs" role="tablist"></div>
 <div id="lz1">
-<div id="lamp" aria-hidden="true"><svg viewBox="-60 -58 324 190"><defs><radialGradient id="gloed"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb347" stop-opacity=".5"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient><radialGradient id="muur" cx=".65" cy=".5" r=".75"><stop offset="0" stop-color="#a8612a"/><stop offset=".55" stop-color="#5f3420"/><stop offset="1" stop-color="#2c1a22"/></radialGradient><radialGradient id="pad"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient><linearGradient id="vlamkleur" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".55" stop-color="#ffb627"/><stop offset="1" stop-color="#fff3b0"/></linearGradient></defs>
+<div id="lamp" aria-hidden="true"><svg viewBox="-60 -58 324 190"><defs><radialGradient id="gloed"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb347" stop-opacity=".5"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient><radialGradient id="muur" cx=".65" cy=".5" r=".75"><stop offset="0" stop-color="#a8612a"/><stop offset=".55" stop-color="#5f3420"/><stop offset="1" stop-color="#2c1a22"/></radialGradient><radialGradient id="pad"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient><radialGradient id="rookje"><stop offset="0" stop-color="#e6e0ea" stop-opacity=".75"/><stop offset=".55" stop-color="#cfc8d6" stop-opacity=".32"/><stop offset="1" stop-color="#cfc8d6" stop-opacity="0"/></radialGradient><linearGradient id="vlamkleur" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".55" stop-color="#ffb627"/><stop offset="1" stop-color="#fff3b0"/></linearGradient></defs>
 <rect class="muur" x="-60" y="-58" width="324" height="190" fill="url(#muur)"/><ellipse class="pad" cx="110" cy="114" rx="165" ry="20" fill="url(#pad)"/>
 <circle class="gloed" cx="152" cy="40" r="120" fill="url(#gloed)"/>
 <g fill="#ffe3a0"><circle class="vonk" cx="140" cy="14" r="1.8"/><circle class="vonk" cx="163" cy="8" r="1.5"/><circle class="vonk" cx="152" cy="-2" r="1.9"/><circle class="vonk" cx="172" cy="22" r="1.4"/><circle class="vonk" cx="133" cy="24" r="1.4"/></g>
@@ -191,8 +213,10 @@ nav button[hidden],#metjrij[hidden]{display:none}#taakkeuze .rij,#weekkeuze .rij
 <path d="M28 90 Q28 70 80 67 L138 65 Q154 64 160 70 Q152 82 128 88 Q120 102 88 104 Q38 104 28 90Z" fill="#c98a4b"/>
 <ellipse cx="84" cy="72" rx="21" ry="5.5" fill="#7d5026"/>
 <path d="M31 86 Q11 80 17 68 Q23 60 35 72" fill="none" stroke="#c98a4b" stroke-width="7" stroke-linecap="round"/>
+<g class="rook" fill="url(#rookje)"><ellipse cx="153" cy="58" rx="4.6" ry="9"/><ellipse cx="153" cy="58" rx="4.6" ry="9"/><ellipse cx="153" cy="58" rx="4.6" ry="9"/><ellipse cx="153" cy="58" rx="4.6" ry="9"/><ellipse cx="153" cy="58" rx="4.6" ry="9"/><ellipse cx="153" cy="58" rx="4.6" ry="9"/><ellipse cx="153" cy="58" rx="4.6" ry="9"/><ellipse cx="153" cy="58" rx="4.6" ry="9"/><ellipse cx="153" cy="58" rx="4.6" ry="9"/><ellipse cx="153" cy="58" rx="4.6" ry="9"/><ellipse cx="153" cy="58" rx="4.6" ry="9"/><ellipse cx="153" cy="58" rx="4.6" ry="9"/><ellipse cx="153" cy="58" rx="4.6" ry="9"/><ellipse cx="153" cy="58" rx="4.6" ry="9"/></g><circle class="kooltje" cx="153" cy="65" r="2.2" fill="#ff7a1a"/>
 <rect x="52" y="102" width="68" height="8" rx="4" fill="#a86e38"/></svg></div>
 <p id="lampzin" class="zin"></p><p id="lampteller" class="klein"></p>
+<div id="lamptip" class="kaart" role="status" hidden><p></p><div class="rij"><button id="lamptipnee">Nee, bedankt</button><button id="lamptipja">Aanzetten</button></div></div>
 <div class="kaart" id="vandaaglezen"></div>
 </div>
 <button id="ntnieuw">✎ Aantekening maken</button>
@@ -244,7 +268,7 @@ nav button[hidden],#metjrij[hidden]{display:none}#taakkeuze .rij,#weekkeuze .rij
 </div>
 </section>
 </main>
-<dialog id="kleuren"><div class="dkop"><h2>Instellingen</h2><button id="kleurdicht" aria-label="Sluiten">✕</button></div><section class="sectie"><b>Elke dag</b><p class="klein">Kies wat je wilt bijhouden. Zet je iets uit, dan blijft bewaard wat je al had ingevuld.</p><div id="taakkeuze"></div><label class="rij optie" id="metjrij"><span>Telt mee voor een groene dag<small class="klein">Schrijf je maar af en toe? Zet dit dan uit. Je dag wordt ook groen als je niets schrijft, en journallen kan nog steeds.</small></span><input type="checkbox" id="metj"></label><label class="rij optie" id="metntrij"><span>Aantekeningen maken<small class="klein">Schrijf op wat je opvalt of nog wilt uitzoeken.</small></span><input type="checkbox" id="metnt"></label></section><section class="sectie"><b>Elke week</b><p class="klein">Kies op welke dag je dit wilt doen. Je ziet het alleen op die dag.</p><div id="weekkeuze"></div><label class="rij optie" id="metstudierij"><span>Tabblad Studie laten zien<small class="klein">Komt binnenkort.</small></span><input type="checkbox" id="metstudie"></label></section><section class="sectie"><b>Weergave</b><div class="rij"><span>Licht of donker</span><button id="licht"></button></div><label class="rij" id="geluidrij"><span>Geluid bij het afvinken</span><input type="checkbox" id="geluidaan"></label><span class="klein">Kleurthema</span><div id="stalen"></div></section><section class="sectie"><b>Gegevens</b><p class="klein">Bewaar een kopie van je vinkjes, journal en aantekeningen, zeker voordat je een nieuwe telefoon neemt.</p><div class="rij"><button id="exporteer">Back-up maken</button><button id="importeer">Terugzetten</button></div><input type="file" id="bestand" accept=".json,application/json" hidden><p class="klein" id="backupmelding"></p></section><section class="sectie"><b>Hulp</b><button id="uitleg" class="breed">Uitleg opnieuw bekijken</button><p class="eigen">Dit is een persoonlijk project en geen officiële app van Jehovah’s Getuigen.</p></section></dialog>
+<dialog id="kleuren"><div class="dkop"><h2>Instellingen</h2><button id="kleurdicht" aria-label="Sluiten">✕</button></div><section class="sectie"><b>Elke dag</b><p class="klein">Kies wat je wilt bijhouden. Zet je iets uit, dan blijft bewaard wat je al had ingevuld.</p><div id="taakkeuze"></div><label class="rij optie" id="metjrij"><span>Telt mee voor een groene dag<small class="klein">Schrijf je maar af en toe? Zet dit dan uit. Je dag wordt ook groen als je niets schrijft, en journallen kan nog steeds.</small></span><input type="checkbox" id="metj"></label><label class="rij optie" id="metntrij"><span>Aantekeningen maken<small class="klein">Schrijf op wat je opvalt of nog wilt uitzoeken.</small></span><input type="checkbox" id="metnt"></label></section><section class="sectie"><b>Elke week</b><p class="klein">Kies op welke dag je dit wilt doen. Je ziet het alleen op die dag.</p><div id="weekkeuze"></div><label class="rij optie" id="metstudierij"><span>Tabblad Studie laten zien<small class="klein">Komt binnenkort.</small></span><input type="checkbox" id="metstudie"></label></section><section class="sectie"><b>Weergave</b><div class="rij"><span>Licht of donker</span><button id="licht"></button></div><label class="rij" id="geluidrij"><span>Geluid bij het afvinken</span><input type="checkbox" id="geluidaan"></label><label class="rij" id="lamprij"><span>Lamplicht<small class="klein">Je app gaat warmer gloeien als je lampje feller brandt.</small></span><input type="checkbox" id="lampaan"></label><span class="klein">Kleur</span><div id="stalen"></div></section><section class="sectie"><b>Gegevens</b><p class="klein">Bewaar een kopie van je vinkjes, journal en aantekeningen, zeker voordat je een nieuwe telefoon neemt.</p><div class="rij"><button id="exporteer">Back-up maken</button><button id="importeer">Terugzetten</button></div><input type="file" id="bestand" accept=".json,application/json" hidden><p class="klein" id="backupmelding"></p></section><section class="sectie"><b>Hulp</b><button id="uitleg" class="breed">Uitleg opnieuw bekijken</button><p class="eigen">Dit is een persoonlijk project en geen officiële app van Jehovah’s Getuigen.</p></section></dialog>
 <dialog id="nieuw"><b tabindex="-1" autofocus style="outline:0">Nieuw in de app</b><p><strong>Elk vinkje telt.</strong> Bij elke taak die lukt, krijg je een klein feestje.</p><p><strong>Je lampje groeit mee.</strong> Lees je een week lang elke dag in de Bijbel, dan brandt het op z’n felst.</p><p><strong>Aantekeningen.</strong> Schrijf bij Lezen op wat je opvalt of nog wilt uitzoeken.</p><p><strong>Teruglezen.</strong> In je Journal vind je alles wat je eerder schreef.</p><p class="kieszelf"><strong>Kies wat bij je past.</strong> Taken, aantekeningen en geluid kun je uitzetten bij ⚙.</p><div class="rij"><button id="nieuwkies">Instellingen</button><button id="nieuwlater">Aan de slag</button></div></dialog><dialog id="welkom"><b tabindex="-1" autofocus style="outline:0">Welkom bij Mijn geestelijke routine</b><p>Vink elke dag je taken af met ✓ of ✗. Is alles gelukt, dan krijg je een klein feestje.</p><p>Vergeten af te vinken? Tik op een dag in de kalender op het Overzicht.</p><p>Bij Lezen kies je een leesschema en maak je aantekeningen bij wat je leest.</p><p>Bij Teksten vind je Bijbelteksten die je aanmoedigen, en bij Journal lees je terug wat je eerder schreef.</p><p>Via ⚙ kies je je kleuren, kies je welke taken je bijhoudt en maak je een back-up. Je gegevens staan alleen op dit apparaat.</p><p class="eigen">Dit is een persoonlijk project en geen officiële app van Jehovah’s Getuigen.</p><button id="welkomok">Aan de slag</button></dialog>
 <div id="schuif" aria-hidden="true"></div>
 <nav></nav>
@@ -257,7 +281,7 @@ function labels(){
 }
 function bewaarUi(){try{localStorage.setItem('mijndag-ui',JSON.stringify(ui))}catch(e){}}
 document.getElementById('licht').onclick=()=>{ui.thema=donker()?'light':'dark';document.documentElement.dataset.theme=ui.thema;bewaarUi();pasKleur();labels()};
-const doelen=[['d','Dagtekst','var(--t1)'],['g','Persoonlijk gebed','var(--t2)'],['b','Bijbel lezen','var(--t3)'],['j','Journalling','var(--t4)']];
+const doelen=[['d','Dagtekst'],['g','Persoonlijk gebed'],['b','Bijbel lezen'],['j','Journalling']];
 const vragen=['Waar ben ik Jehovah vandaag dankbaar voor?','Welke gedachte uit mijn Bijbellezen blijft me bij?','Waarin heb ik Jehovahs hulp gemerkt?','Wat wil ik morgen met Jehovah bespreken?','Hoe kon ik vandaag iemand aanmoedigen?','Wat ging goed, hoe klein ook?','Waarover wil ik op Jehovah vertrouwen?',
 'Welke eigenschap van Jehovah heb ik vandaag gezien?','Welk gebed heeft Jehovah de laatste tijd verhoord?','Wat heeft mij vandaag dichter bij Jehovah gebracht?','Hoe kan ik de dagtekst van vandaag toepassen?','Welke zorg wil ik bij Jehovah neerleggen?','Wat heb ik vandaag over Jehovah geleerd?','Hoe heb ik vandaag Jehovahs hart blij gemaakt?','Wie in de gemeente kan ik deze week opbouwen?','Wat in de schepping deed me vandaag aan Jehovah denken?','Welke moeilijkheid heb ik met Jehovahs hulp doorstaan?','Waarbij heb ik Jehovahs hulp nu het meest nodig?','Op welke vraag zoek ik nog een antwoord van Jehovah?','Welk Bijbels voorbeeld wil ik navolgen, en waarom?','Wat was vandaag moeilijk, en wat wil ik Jehovah daarover vertellen?','Voor wie in mijn leven ben ik Jehovah dankbaar?','Welke raad uit de Bijbel heeft me deze week beschermd?','Waarin wil ik geestelijk vooruitgaan?','Hoe heb ik vandaag geduld of goedheid getoond?','Naar welke belofte van Jehovah kijk ik het meest uit?','Welk lied of welke gedachte gaf me vandaag moed?','Wanneer voelde ik me vandaag dicht bij Jehovah?','Wat wil ik morgen met Jehovahs hulp beter doen?','Welke vrucht van de geest had ik vandaag nodig?','Hoe kan ik morgen meer op Jehovah steunen?'];
 function vraagVoor(dt){
@@ -280,24 +304,34 @@ function kiesThema(n){themaKeuze=n;toonThema();scrollTo(0,0)}
 ['Alles',...[...document.querySelectorAll('.thema')].map(t=>t.dataset.naam)].forEach(n=>{const b=el('button','',n);b.dataset.n=n;b.setAttribute('role','tab');b.onclick=()=>{kiesThema(n);b.scrollIntoView({inline:'center',block:'nearest'})};$('themas').append(b)});
 document.querySelectorAll('.thema').forEach(t=>{const b=el('button'),n=t.querySelectorAll('.tekst').length;b.append(el('b','',t.querySelector('h2').textContent),el('small','',t.querySelector('.zin').textContent),el('span','',n+(n===1?' tekst':' teksten')));b.onclick=()=>kiesThema(t.dataset.naam);$('themalijst').append(b)});
 toonThema();
+// per kleur: licht [balk, accent, tegel], donker [balk, accent, tegel, letter op accent] en de tint voor lichtere tegels
 const KLEUREN={
-  paars:['Paars',['#4a2a6b','#5b3c88','#f3f0f8','#e1dbea','#4a2a6b','#7a4f9e','#5b3c88','#8a6bb5'],['#2a1a42','#bda2e6','#1e1a24','#373041','#24123f','#121014']],
-  blauw:['Blauw',['#1f3f6b','#2b5fa8','#eef3fa','#d8e2f0','#1f3f6b','#3a6fb5','#2b5fa8','#5b8fd1'],['#13284a','#9cc3ff','#171d26','#2c3646','#0d2547','#101318']],
-  groen:['Groen',['#1f5a3d','#2e7d55','#eef6f1','#d6e8dd','#1f5a3d','#3f8f66','#2e7d55','#5fa883'],['#123826','#8fd6ae','#161f1a','#2b3a31','#0f3322','#0f1411']],
-  turkoois:['Turkoois',['#0f5560','#157a86','#ecf6f7','#d2e7ea','#0f5560','#2e8f9a','#157a86','#4fb0ba'],['#0a3238','#86d4dc','#151f21','#29393c','#08333a','#0e1415']],
-  bordeaux:['Bordeaux',['#6b1f2f','#9a2f45','#f9eff1','#eed8dc','#6b1f2f','#a8475c','#8a2a3e','#c2687b'],['#3d1119','#f0a3b2','#221719','#3d2b2e','#3a0f18','#150f10']],
-  amber:['Amber',['#7a4a12','#a8641a','#fbf4ea','#efe0cb','#7a4a12','#b87a2e','#a0601a','#d39a52'],['#3f2709','#f2c48a','#221d16','#3d3428','#3a2306','#14110d']],
-  roze:['Roze',['#7a2c5c','#a8407f','#faeff5','#efd7e5','#7a2c5c','#b85a91','#a8407f','#d083b1'],['#401632','#f2a6d2','#221820','#3d2c37','#3d0f2c','#140f13']],
-  grijs:['Grijs',['#34383f','#4f5662','#f2f3f5','#dfe1e5','#34383f','#5d6573','#4f5662','#7e8796'],['#1d2025','#c3c9d4','#1c1e22','#33363c','#1d2025','#111214']]
-};
-function pasKleur(){
-  const k=KLEUREN[ui.kleur]||KLEUREN.paars,s=document.documentElement.style,l=k[1],d=k[2];
-  [1,2,3,4].forEach(i=>s.setProperty('--t'+i,l[3+i]));
-  const w=donker()?{'--kop':d[0],'--blauw':d[1],'--vlak':d[2],'--line':d[3],'--op':d[4],'--bg':d[5]}:{'--kop':l[0],'--blauw':l[1],'--vlak':l[2],'--line':l[3],'--op':'#fff','--bg':'#fff'};
-  Object.entries(w).forEach(([n,v])=>s.setProperty(n,v));
-  [...$('stalen').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(KLEUREN[ui.kleur]?ui.kleur:'paars')));
+  paars:['Paars',['#4a2a6b','#5b3c88','#ece6f6'],['#2a1a42','#bda2e6','#2a1d40','#24123f'],'#7d52c4'],
+  groen:['Groen',['#1f5a3d','#27704b','#e2f1e8'],['#123826','#8fd6ae','#143324','#0f3322'],'#2f9a63'],
+  turkoois:['Turkoois',['#0f5560','#126b76','#dff0f2'],['#0a3238','#86d4dc','#0d3038','#08333a'],'#1f9bab'],
+  amber:['Amber',['#7a4a12','#8f5414','#f8ecd9'],['#3f2709','#f2c48a','#3a2710','#3a2306'],'#c07a22'],
+  roze:['Roze',['#7a2c5c','#97386f','#f8e5f0'],['#401632','#f2a6d2','#3b1830','#3d0f2c'],'#c2509a'],
+  blauw:['Donkerblauw',['#17356b','#2a559b','#e3ebf8'],['#0c1e42','#9dbcf0','#0d2450','#0b1c3d'],'#3c70cf'],
+  // niet meer te kiezen, maar wie ze al had houdt ze
+  bordeaux:['Bordeaux',['#6b1f2f','#9a2f45','#f8e5e9'],['#3d1119','#f0a3b2','#38151d','#3a0f18'],'#b5475f'],
+  grijs:['Grijs',['#34383f','#4f5662','#e9ebee'],['#1d2025','#c3c9d4','#26292f','#1d2025'],'#7b8496']
+},OUDKLEUR=['bordeaux','grijs'];
+function pasKleur(){if(ui.kleur==='zwart')ui.kleur='blauw';
+  const id=KLEUREN[ui.kleur]?ui.kleur:'paars',dk=donker(),k=KLEUREN[id][dk?2:1],st=document.documentElement;
+  ['--kop','--blauw','--tegel','--op'].forEach((n,i)=>st.style.setProperty(n,k[i]||'#fff'));
+  st.style.setProperty('--tint',KLEUREN[id][3]+(dk?'42':'1c'));
+  if(ui.stijl==='lamp')st.dataset.lamp=dk?'donker':'licht';else delete st.dataset.lamp;
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',k[0]);
+  [...$('stalen').children].forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===id);b.hidden=OUDKLEUR.includes(b.dataset.k)&&b.dataset.k!==id});
+  $('lampaan').checked=ui.stijl==='lamp';
 }
-Object.entries(KLEUREN).forEach(([id,[naam,l]])=>{const b=el('button'),i=el('i');b.dataset.k=id;i.style.background='linear-gradient(135deg,'+l[0]+','+l[7]+')';b.append(i,el('span','',naam));b.onclick=()=>{ui.kleur=id;bewaarUi();pasKleur()};$('stalen').append(b)});
+// eenmalig kaartje onder het lampje, zodra er gelezen is en Lamplicht nog nooit is aan- of uitgezet
+function lampTip(){const t=$('lamptip');if(ui.stijl||!lampDagen())return t.hidden=true;t.hidden=false;t.querySelector('p').textContent='Wil je dat de app mee gaat gloeien met het lampje? Hoe vaker je leest, hoe warmer hij wordt.'}
+$('lamptipja').onclick=()=>{zetLamp(true);$('lamptip').hidden=false;$('lamptip').querySelector('p').textContent='Lamplicht staat aan. Uitzetten kan altijd bij ⚙.';$('lamptip').querySelector('.rij').hidden=true};
+$('lamptipnee').onclick=()=>zetLamp(false);
+function zetLamp(aan){ui.stijl=aan?'lamp':'rustig';bewaarUi();pasKleur();$('lamptip').hidden=true}
+$('lampaan').onchange=()=>zetLamp($('lampaan').checked);
+Object.entries(KLEUREN).forEach(([id,[naam,l]])=>{const b=el('button'),i=el('i');b.dataset.k=id;i.style.background=l[1];b.append(i,el('span','',naam));b.onclick=()=>{ui.kleur=id;bewaarUi();pasKleur()};$('stalen').append(b)});
 $('kleurknop').onclick=()=>{$('kleuren').showModal();schuif()};$('kleurdicht').onclick=()=>$('kleuren').close();$('kleuren').addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()});
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{pasKleur();labels()})}catch(e){}
 pasKleur();labels();
@@ -368,10 +402,10 @@ function knoppen(rij,naam,nuW,uit,kies){
     b.onclick=()=>kies(nuW===w?0:w);rij.append(b)});
 }
 function lijstVan(k){
-  return taken().map(([c,n,kl])=>({c,n:n+(teltMee(c,k)?'':' (telt niet mee)'),k,kl,s:stand(k,c),kies:w=>c==='b'?kiesB(k,w):zet(k,{[c]:w})}));
+  return taken().map(([c,n])=>({c,n:n+(teltMee(c,k)?'':' (telt niet mee)'),k,s:stand(k,c),kies:w=>c==='b'?kiesB(k,w):zet(k,{[c]:w})}));
 }
 function regel(x,uit){
-  const rij=el('div','blok'),s=el('span','',x.n);rij.style.setProperty('--k',x.kl);rij.append(s);
+  const rij=el('div','blok'),s=el('span','',x.n);rij.append(s);
   if(x.c==='j'){const a=el('div','auto'+(x.s===1?' klaar':''),x.s===1?'✓':'');a.setAttribute('role','img');a.setAttribute('aria-label',x.s===1?'Journal geschreven':'Nog niets geschreven');rij.append(a);}
   else knoppen(rij,x.n,x.s,uit,x.kies);
   if(x.c==='d'){const a=el('a','','Open de dagtekst ›');a.href='https://www.jw.org/finder?srcid=jwlshare&wtlocale=O&prefer=lang&alias=daily-text&date='+x.k.replace(/-/g,'');a.target='_blank';a.rel='noopener';s.append(a)}
@@ -424,6 +458,7 @@ function weekBlok(k){
   return v;
 }
 function teken(){
+  const ld=lampDagen();document.body.style.setProperty('--gloed',ld/7);document.body.style.setProperty('--aan',ld?1:0);
   const nu=sleutel(new Date()),k=sleutel(dag);
   $('kop').textContent='Mijn geestelijke routine';
   $('metj').checked=metJ();$('metj').disabled=!klaar;$('metjrij').hidden=!taakAan('j');$('metnt').checked=ntAan();$('metnt').disabled=!klaar;$('metntrij').hidden=!taakAan('b');$('metstudie').checked=!inst().studieUit;$('metstudie').disabled=!klaar;
@@ -728,7 +763,9 @@ const hIdx=(b,c)=>HFST.slice(0,b-1).reduce((a,x)=>a+x,0)+c-1;
 function egBewaar(E){data.instel=Object.assign({},data.instel,{lees:Object.assign({},inst().lees,{eg:E})});bewaar('instel')}
 const egTekst=(b,s,c,v)=>tekst('vrij',hIdx(b,s.c),s.v,hIdx(b,c),v);
 function egDeel(L){const E=egVan(L),b=E.nu;if(!b||egAf(E,b))return null;const s=egP(E,b);return {label:egTekst(b,s,s.c),link:linkVan('vrij',hIdx(b,s.c),s.v)}}
-let egMeer=null,egOpen=false;
+let egMeer=null,egOpen=false,egTegel=null;
+// afkortingen zoals op jw.org, en drie tinten om de soorten Bijbelboeken uit elkaar te houden
+const KORT='Ge Ex Le Nu De Joz Re Ru 1Sa 2Sa 1Kon 2Kon 1Kr 2Kr Ezr Ne Es Job Ps Sp Pr Hgl Jes Jer Klg Ez Da Ho Joë Am Ob Jon Mi Na Hab Ze Hag Za Mal Mt Mr Lu Jo Han Ro 1Kor 2Kor Ga Ef Fil Kol 1Th 2Th 1Ti 2Ti Tit Flm Heb Jak 1Pe 2Pe 1Jo 2Jo 3Jo Ju Opb'.split(' '),tegelTint=i=>i<6?0:i<18?2:i<23?1:i<44?0:i===44?2:i<66?1:2;
 // portie van de dag: vanaf waar je bent (cur) tot en met hoofdstuk e; wat je vandaag al las gaat eraf
 const egLog=d=>d&&d.s==='eigen'&&d.eg||[];
 function egPerDag(E,over){const tk=egDatum(E),d=tk?Math.round((datumVan(tk)-datumVan(sleutel(new Date())))/864e5)+1:0;return d>0?Math.max(1,Math.ceil(over/d)):E.pd||1}
@@ -766,7 +803,7 @@ function tekenEg(v,vk,r,L,isNu,dnaam){
     if(egMeer===vk){const q=el('button','linkknop','Annuleren');q.onclick=()=>{egMeer=null;tekenLezen()};v.append(q)}}
   if(tot>=EGN)v.append(el('b','af','✓ Je hebt de hele Bijbel gelezen!'),opnieuw('Opnieuw beginnen',()=>egBewaar(Object.assign({},E,{p:{},o:{},nu:null}))));
   else if(!d){const vorig=(r.deel&&r.deel.eg||[]).slice(-1)[0],n=vorig?[...Array(66)].map((_,i)=>(vorig.b+i)%66+1).find(x=>!egAf(E,x)):null;
-    if(!gedaan)v.append(el('b','',tot?'Kies je volgende Bijbelboek':'Met welk Bijbelboek begin je?'),el('p','klein','Heb je al een boek gelezen? Tik in de lijst op ✓.'));
+    if(!gedaan)v.append(el('b','',tot?'Kies je volgende Bijbelboek':'Met welk Bijbelboek begin je?'),el('p','klein','Heb je al een boek gelezen? Dat kun je in de lijst aangeven.'));
     if(n){const q=el('button','linkknop','Verder met '+BOEKEN[n-1]+' ›');q.disabled=!klaar;q.onclick=()=>egKies(n);v.append(q)}}
   v.append(miniBalk(tot/EGN),el('p','klein',tot+' van de '+EGN+' hoofdstukken'));
   const t=egTempo(E);if(t)v.append(el('p','klein',t));
@@ -778,10 +815,15 @@ function tekenEg(v,vk,r,L,isNu,dnaam){
     zelf.type='date';zelf.min=sleutel(plus(nuD,1));zelf.value=tk||na(12);zelf.setAttribute('aria-label','Einddatum');const rij=el('div','totrij'),ok=el('button','','Opslaan');rij.hidden=true;ok.onclick=()=>{if(/^\d{4}-\d\d-\d\d$/.test(zelf.value)&&zelf.value>=zelf.min)zetD(zelf.value);else zelf.focus()};rij.append(zelf,ok);
     sd.onchange=()=>{const w=sd.value;rij.hidden=w!=='zelf';if(w==='zelf')return;zetD(!w?null:w[0]==='m'?na(+w.slice(1)):w)};lab.append(el('span','','Mijn einddatum'),sd);det.append(lab,rij);
     if(!tk){const lp=el('label','rij verdeel'),sp=el('select');for(let i=1;i<=10;i++)sp.append(new Option(i+(i>1?' hoofdstukken':' hoofdstuk'),i));sp.value=E.pd||1;sp.disabled=!klaar;sp.onchange=()=>{egOpen=true;egBewaar(Object.assign({},egVan(inst().lees||{}),{pd:+sp.value}));teken()};lp.append(el('span','','Per dag'),sp);det.append(lp)}}
-  if(!kiezen)det.append(el('p','klein','Tik op een Bijbelboek om daar te lezen. Met ✓ vink je een boek af dat je al gelezen hebt.'));
-  [['Hebreeuwse Geschriften',1,39],['Griekse Geschriften',40,66]].forEach(([g,x,y])=>{det.append(el('p','owgroep',g));for(let i=x;i<=y;i++){const n=egP(E,i).c-1,H=HFST[i-1],af=egAf(E,i),rw=el('div','owrij'),q=el('button','owitem'+(i===b?' nu':'')),c=el('button','owvink'+(af?' aan':''),'✓');
-    q.append(el('span','',BOEKEN[i-1]+(n&&!af?' · '+n+' van de '+H:'')));if(n&&!af)q.append(miniBalk(n/H,'mini'));q.disabled=!klaar||af;c.disabled=!klaar;c.setAttribute('aria-label',BOEKEN[i-1]+(af?' niet meer als gelezen markeren':' als gelezen markeren'));c.setAttribute('aria-pressed',af);
-    q.onclick=()=>egKies(i);c.onclick=()=>{egOpen=true;egVink(i)};rw.append(q,c);det.append(rw)}});v.append(det)}
+  if(!kiezen)det.append(el('p','klein','Tik op een Bijbelboek om daar te lezen, of om aan te geven dat je het al gelezen hebt.'));
+  // tegels per vijf; onder de rij van het aangetikte boek klapt een regel met de hele naam open
+  [['Hebreeuwse Geschriften',1,39],['Griekse Geschriften',40,66]].forEach(([g,x,y])=>{const rooster=el('div','tegels');det.append(el('p','owgroep',g),rooster);
+    for(let i=x;i<=y;i++){const n=egP(E,i).c-1,H=HFST[i-1],af=egAf(E,i),q=el('button','tint'+tegelTint(i)+(af?' af':'')+(i===b?' nu':'')+(i===egTegel?' open':''),KORT[i-1]);q.disabled=!klaar;q.setAttribute('aria-expanded',i===egTegel);
+      q.setAttribute('aria-label',BOEKEN[i-1]+(af?', gelezen':n?', '+n+' van de '+H+' hoofdstukken gelezen':''));if(n&&!af){const l=el('i');l.style.width=100*n/H+'%';q.append(l)}
+      q.dataset.b=i;q.onclick=()=>{const y=q.getBoundingClientRect().top;egOpen=true;egTegel=egTegel===i?null:i;tekenLezen();scrollBy(0,$('vandaaglezen').querySelector('[data-b="'+i+'"]').getBoundingClientRect().top-y)};rooster.append(q);
+      const rij=Math.floor((egTegel-x)/5);if(egTegel>=x&&egTegel<=y&&(i===y?Math.floor((i-x)/5)===rij:i===x+rij*5+4)){const t=egTegel,taf=egAf(E,t),tn=egP(E,t).c-1,k=el('div','tegelinfo'),kn=el('div','rij'),lees=el('button','leesboek','Hier lezen'),vink=el('button','',taf?'✓ Gelezen':'Al gelezen');
+        lees.disabled=!klaar||taf||t===b;if(t===b)lees.textContent='Hier ben je';vink.disabled=!klaar;vink.setAttribute('aria-pressed',taf);if(taf)vink.className='gedaan';lees.onclick=()=>{egTegel=null;egKies(t)};vink.onclick=()=>{egOpen=true;egVink(t)};
+        kn.append(lees,vink);k.append(el('b','',BOEKEN[t-1]),el('span','klein',taf?'Helemaal gelezen':(tn?tn+' van de ':'')+HFST[t-1]+(HFST[t-1]>1?' hoofdstukken':' hoofdstuk')+(tn?' gelezen':'')),kn);rooster.append(k)}}});v.append(det)}
 let schemaOpen=false;
 // Waar ben je gebleven? Boek, hoofdstuk en vers binnen een schema
 function plekForm(id,p,doe){
@@ -794,13 +836,15 @@ function plekForm(id,p,doe){
   if(B.length>1)rij.append(bs);rij.append(cs,el('span','','vers'),vs,ok);vak.append(rij,el('p','klein','Kies het hoofdstuk en vers waar je verder wilt lezen. Je vinkjes veranderen niet.'));return vak}
 // het formulier als uitklapvak, zodat je blijft staan waar je tikte
 const plekVouw=(titel,vak)=>{const d=el('details','deels');d.append(el('summary','sumknop',titel),...vak.childNodes);return d};
+// op hoeveel van de laatste 7 dagen is er gelezen
+function lampDagen(){const nu=new Date();return [0,1,2,3,4,5,6].map(i=>sleutel(new Date(nu.getFullYear(),nu.getMonth(),nu.getDate()-i))).filter(k=>(data[k]||{}).b===1).length}
 function tekenLezen(){
   let plekVak=null;
   $('ntform').before($('ntnieuw'));
   tekenNt();
-  const nu=new Date(),vk=kiesDag||sleutel(nu),isNu=vk===sleutel(nu),dnaam=nl(datumVan(vk),{weekday:'long',day:'numeric',month:'long'}),n=[0,1,2,3,4,5,6].map(i=>sleutel(new Date(nu.getFullYear(),nu.getMonth(),nu.getDate()-i))).filter(k=>(data[k]||{}).b===1).length;
-  $('lamp').style.setProperty('--fel',n/7);$('lamp').classList.toggle('fel',n>=5);
-  $('lampzin').textContent=n>=7?'Je lampje brandt op volle kracht. Je pad is verlicht.':n>=5?'Je lampje brandt fel.':n>=3?'Je lampje brandt mooi.':n>=1?'Je lampje brandt. Blijf lezen.':'Je lampje brandt zacht. Lees vandaag een stukje.';$('lampteller').textContent=n+' van de 7 dagen gelezen';
+  const nu=new Date(),vk=kiesDag||sleutel(nu),isNu=vk===sleutel(nu),dnaam=nl(datumVan(vk),{weekday:'long',day:'numeric',month:'long'}),n=lampDagen();
+  $('lamp').style.setProperty('--fel',n/7);$('lamp').classList.toggle('fel',n>=5);$('lamp').classList.toggle('uit',!n);lampTip();
+  $('lampzin').textContent=n>=7?'Je lampje brandt op volle kracht. Je pad is verlicht.':n>=5?'Je lampje brandt fel.':n>=3?'Je lampje brandt mooi.':n>=1?'Je lampje brandt. Blijf lezen.':'Lees een stukje, dan gaat je lampje weer branden.';$('lampteller').textContent=n+' van de 7 dagen gelezen';
   const L=inst().lees||{},v=$('vandaaglezen'),r=data[vk]||{};v.textContent='';
   if(!isNu){const m=el('p','eerder');m.append(el('span','','Je vult in voor '+dnaam+'. '));const t=el('button','linkknop','Terug naar vandaag ›');t.onclick=()=>{kiesDag=null;teken()};m.append(t);v.append(m)}
   if(!L.id){
